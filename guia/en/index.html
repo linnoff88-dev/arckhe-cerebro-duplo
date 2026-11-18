@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>cerebro-duplo — one brain, two agents</title>
+<meta content="Use the same second brain (astra-2cerebro kit) with Claude Code and Codex: profile-based routing, parity across manuals and skills, usage and quota tracking. Pure bash, no dependencies." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  body.light .hero .glow{opacity:.5}
+  body.light pre{background:#0e0e14;color:#d6d6e0}
+  body.light pre .c{color:#8a8a98}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
+  a{color:var(--amb);text-decoration:none}
+  code,pre{font-family:"JetBrains Mono",monospace}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .mut{color:var(--mut)} .amb{color:var(--amb)}
+  .chip{display:inline-block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
+  nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(12px);background:rgba(12,12,16,.78);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;gap:22px;height:60px}
+  nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
+  nav .brand .emoji{font-size:1.25rem}
+  nav .sep{color:var(--mut);opacity:.45}
+  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .inema:hover{filter:brightness(1.15)}
+  nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .pro:hover{filter:brightness(1.15)}
+  nav .clubpro{display:inline-flex;align-items:center;gap:6px}
+  nav .links{margin-left:auto;display:flex;align-items:center;gap:20px;font-size:.92rem}
+  nav .links a.sec{color:var(--mut)} nav .links a.sec:hover{color:var(--txt)}
+  .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .tgl:hover{border-color:var(--amb)}
+  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+  @media(max-width:760px){nav .links a.sec{display:none}}
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+  .hero .glow{position:absolute;inset:-40% -20% auto auto;width:70%;height:600px;background:radial-gradient(closest-side,rgba(226,162,59,.22),transparent 70%);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:74px 22px}
+  .hero h1{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;letter-spacing:-.025em}
+  .hero p.lead{font-size:1.18rem;color:var(--mut);margin:1.1em 0 1.6em;max-width:34ch}
+  .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .hero figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000}
+  .hero figure img{width:100%;display:block}
+  @media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding:48px 22px}}
+  section{padding:62px 0;border-bottom:1px solid var(--line)}
+  section h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;letter-spacing:-.02em}
+  section .sub{color:var(--mut);margin:.6em 0 2em;max-width:62ch}
+  .grid{display:grid;gap:16px}
+  .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)} .g2{grid-template-columns:repeat(2,1fr)}
+  @media(max-width:820px){.g3,.g4{grid-template-columns:1fr 1fr}}
+  @media(max-width:540px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{font-size:1.05rem;margin-bottom:.4em}
+  .card p{color:var(--mut);font-size:.92rem;margin:0}
+  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:8px;background:rgba(226,162,59,.14);color:var(--amb);font-family:Sora;font-weight:800;font-size:.9rem;margin-bottom:.7em}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  .flow span{background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.45em .9em;font-size:.85rem;font-family:Sora;font-weight:600}
+  .flow .arr{color:var(--amb);border:none;background:none;padding:0 .1em}
+  pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
+  pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
+  .step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step h3{font-size:1.12rem;margin-bottom:.3em}
+  .step p{color:var(--mut);margin:.2em 0 .7em}
+  .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.ex{grid-template-columns:1fr}}
+  .ex figure{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .ex figure img{width:100%;display:block}
+  .ex figcaption{padding:12px 14px;font-size:.88rem;color:var(--mut);background:var(--card)}
+  .phase{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .phase:last-child{border:none}
+  .phase .tag{flex:0 0 92px;font-family:Sora;font-weight:800;color:var(--amb)}
+  .phase .d strong{display:block;margin-bottom:.2em}
+  .phase .d span{color:var(--mut);font-size:.92rem}
+  footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
+  .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
+  /* tabelas do guia (mesmas variáveis, sem cor nova) */
+  .tbl{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+  .tbl th,.tbl td{border:1px solid var(--line);padding:.55em .8em;text-align:left;vertical-align:top}
+  .tbl th{background:var(--bg2);font-family:Sora;font-weight:600;font-size:.82rem}
+  .tbl td code{font-size:.84rem;color:var(--amb2)}
+  .tblwrap{overflow-x:auto}
+  .ex .card pre{margin:.6em 0 0}
+</style>
+<link href="https://inematds.github.io/cerebro-duplo/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/cerebro-duplo/guia/en/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/cerebro-duplo/guia/es/" hreflang="es" rel="alternate"/></head>
+<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="./" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">EN</a><a href="../es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<nav><div class="wrap">
+<a class="brand" href="#top"><span class="emoji">🧠</span> cerebro-duplo</a>
+<span class="sep">|</span>
+<span class="clubpro">
+<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<span class="sep">-</span>
+<a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a>
+</span>
+<div class="links">
+<a class="sec" href="#oque">What it is</a>
+<a class="sec" href="#fluxo">How it works</a>
+<a class="sec" href="#guia">User guide</a>
+<a class="sec" href="#exemplos">Examples</a>
+<a class="sec" href="#roadmap">Roadmap</a>
+<button aria-label="Toggle theme" class="tgl" id="themeToggle" title="Toggle theme">🌙</button>
+<a class="btn" href="https://github.com/inematds/cerebro-duplo" rel="noopener" target="_blank">GitHub</a>
+</div>
+</div></nav>
+<header class="hero" id="top">
+<div class="glow"></div>
+<div class="wrap">
+<div>
+<span class="chip">Playbook + CLI · Claude Code × Codex</span>
+<h1>One brain, <span class="amb">two agents</span></h1>
+<p class="lead">Use the same second brain with Claude Code and Codex: the right agent and model for each task, manuals and skills always in sync, and usage tracked. Pure bash, no dependencies.</p>
+<div class="cta">
+<a class="btn" href="#guia">Start the guide</a>
+<a class="btn ghost" href="https://github.com/inematds/cerebro-duplo" rel="noopener" target="_blank">View on GitHub</a>
+</div>
+</div>
+<figure><img alt="A brain glowing amber, connected by beams to two computer terminals" src="../assets/hero.jpg"/></figure>
+</div>
+</header>
+<section id="oque"><div class="wrap">
+<span class="chip">What it is</span>
+<h2>The same brain, without becoming two</h2>
+<p class="sub">Your second brain (the astra-2cerebro kit’s Markdown folder) can be read by Claude Code and Codex. Each one enters through a different door: <code>CLAUDE.md</code> e <code>.claude/skills</code> on one side, <code>AGENTS.md</code> e <code>.agents/skills</code> on the other side. cerebro-duplo keeps the interfaces the same and decides which one to use.</p>
+<div class="grid g3">
+<div class="card"><h3>🪞 Parity</h3><p><code>duplo.sh verificar</code> checks that <code>AGENTS.md</code> = <code>CLAUDE.md</code>, that each skill is mirrored byte for byte, and that each one has the <code>openai.yaml</code> from Codex. <code>sync</code> fixes it. The skill <code>duplo-verificar</code> reports and proposes changes without making them on its own.</p></div>
+<div class="card"><h3>🧭 Routing</h3><p>The skill <code>qual-agente</code> reads the request, chooses the agent, model, and effort level using a table (MCP configured, repo open, heavy reasoning, low-cost routine), and returns the command. Profiles <code>.env</code> store the model and effort level for each task type.</p></div>
+<div class="card"><h3>📒 Usage and quota</h3><p><code>uso registrar</code> logs each session in <code>registro-uso.md</code>; <code>uso resumo</code> totals by agent and profile. No made-up prices: minutes and sessions here, money in the provider’s pricing table.</p></div>
+</div>
+</div></section>
+<section id="fluxo"><div class="wrap">
+<span class="chip">How it works</span>
+<h2>From request to log entry</h2>
+<p class="sub">A short cycle, repeated in each session. The model and effort flags are the actual ones from both CLIs (read from <code>--help</code>): <code>--model</code>/<code>--effort</code> in Claude Code, <code>-m</code>/<code>-c model_reasoning_effort</code> in Codex.</p>
+<div class="flow">
+<span>request</span><span class="arr">→</span>
+<span>/qual-agente or $qual-agente</span><span class="arr">→</span>
+<span>agent + profile</span><span class="arr">→</span>
+<span>duplo.sh claude|codex &lt;perfil&gt;</span><span class="arr">→</span>
+<span>work on the brain</span><span class="arr">→</span>
+<span>duplo.sh sync</span><span class="arr">→</span>
+<span>duplo.sh uso registrar</span>
+</div>
+<div class="grid g4" style="margin-top:26px">
+<div class="card"><div class="num">1</div><h3>Route</h3><p>Specific MCP → the agent that has it. Code → where the repo is open. Audit, architecture, large wiki → <code>raciocinio</code>. Find, summarize, draft → <code>rotina</code>.</p></div>
+<div class="card"><div class="num">2</div><h3>Open</h3><p><code>duplo.sh claude raciocinio</code> prints and executes <code>cd cérebro &amp;&amp; claude --model fable --effort high</code>. <code>--so-mostrar</code> only prints.</p></div>
+<div class="card"><div class="num">3</div><h3>Sync</h3><p>Did you edit the manual or a skill? <code>sync</code> rewrites the mirror from the canonical version (<code>AGENTS.md</code>, <code>.claude/skills</code>). Never deletes; warns.</p></div>
+<div class="card"><div class="num">4</div><h3>Record</h3><p>One line per session: agent, profile, model, effort, minutes, task. On Thursday, <code>uso resumo</code> shows where the quota went.</p></div>
+</div>
+</div></section>
+<section id="pre"><div class="wrap">
+<span class="chip">Prerequisites</span>
+<h2>What needs to exist</h2>
+<p class="sub">One astra-2cerebro brain and bash. Agents are only needed when starting a session.</p>
+<div class="grid g3">
+<div class="card"><h3>One brain</h3><p>Folder created by the astra-2cerebro kit, with <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.claude/skills/</code> e <code>.agents/skills/</code>.</p><pre><span class="c"># if you don't have one yet</span>
+<span class="k">git clone</span> <span class="s">https://github.com/inematds/astra-2cerebro.git</span>
+<span class="c"># follow the kit's INSTALAR.md</span></pre></div>
+<div class="card"><h3>bash + coreutils</h3><p>Linux, macOS, Git Bash, or WSL. <code>diff</code>, <code>awk</code>, <code>cp</code>. No Node, Python, or packages.</p><pre><span class="k">bash</span> --version   <span class="c"># 4+</span>
+<span class="k">diff</span> --version
+<span class="k">awk</span> --version</pre></div>
+<div class="card"><h3>Claude Code and/or Codex</h3><p>Optional. <code>verificar</code>, <code>sync</code> e <code>uso</code> work without either one.</p><pre><span class="k">claude</span> --version   <span class="c"># tested: 2.1.263</span>
+<span class="k">codex</span> --version    <span class="c"># tested: 0.153.3</span></pre></div>
+</div>
+</div></section>
+<section id="guia"><div class="wrap">
+<span class="chip">User guide · step by step</span>
+<h2>Install, verify, route, log</h2>
+<p class="sub">Real commands. Replace <code>~/meu-cerebro</code> through your brain’s folder.</p>
+<div class="step"><div class="b">1</div><div>
+<h3>Install in the brain</h3>
+<p>Clones the repo and copies the two skills to <code>.claude/skills</code> e <code>.agents/skills</code>, e o <code>duplo.sh</code> (with <code>perfis/</code> e <code>modelos/</code>) to <code>scripts/</code>. Runs the <code>verificar</code> at the end.</p>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/cerebro-duplo.git</span>
+<span class="k">cd</span> cerebro-duplo
+<span class="k">bash</span> instalar.sh ~/meu-cerebro</pre>
+</div></div>
+<div class="step"><div class="b">2</div><div>
+<h3>Check parity</h3>
+<p>Identical manual, mirrored skills, <code>openai.yaml</code> present, valid manual routes. Exit code 1 if there’s a PROBLEM; a broken route is just a WARNING (the <code>/iniciar</code> creates multiple files afterward).</p>
+<pre><span class="k">cd</span> ~/meu-cerebro
+<span class="k">bash</span> scripts/duplo.sh verificar
+<span class="c"># OK: AGENTS.md and CLAUDE.md are identical</span>
+<span class="c"># OK: 10 identical skills on both sides</span>
+<span class="c"># == result: 0 issue(s), 6 warning(s)</span></pre>
+</div></div>
+<div class="step"><div class="b">3</div><div>
+<h3>Adjust the profiles to your plan</h3>
+<p>The model names included in the repo are for this machine. Edit <code>scripts/perfis/*.env</code>. Trusted sources: <code>claude --help</code> (aliases <code>fable</code>, <code>opus</code>, <code>sonnet</code>; effort <code>low</code>…<code>max</code>) and your <code>~/.codex/config.toml</code>.</p>
+<pre><span class="k">bash</span> scripts/duplo.sh perfis
+<span class="c">#   code         claude: claude-opus-5-5/high     codex: gpt-6-astra/high</span>
+<span class="c">#   standard     claude: sonnet/medium  codex: gpt-6-astra/medium</span>
+<span class="c">#   reasoning    claude: claude-opus-5-5/high   codex: gpt-6-astra/high</span>
+<span class="c">#   routine      claude: sonnet/low     codex: gpt-6-astra/low</span>
+<span class="k">nano</span> scripts/perfis/padrao.env</pre>
+</div></div>
+<div class="step"><div class="b">4</div><div>
+<h3>Ask which agent to use</h3>
+<p>Inside any session. The skill responds in four lines: agent · profile · model/effort, two reasons, the command, and the log entry for the end.</p>
+<pre><span class="c"># in Claude Code</span>
+<span class="k">/qual-agente</span> preciso auditar o cérebro, faz um mês que não rodo
+<span class="c"># in Codex</span>
+<span class="k">$qual-agente</span> preciso auditar o cérebro, faz um mês que não rodo
+
+<span class="c"># typical response:</span>
+<span class="c"># codex · reasoning · gpt-6-astra/high</span>
+<span class="c"># Auditing requires heavy reasoning: a cheap model inflates the score.</span>
+<span class="c"># Codex because Claude Code has already used more of its quota this week.</span>
+<span class="c"># bash scripts/duplo.sh codex raciocinio</span>
+<span class="c"># when closing: bash scripts/duplo.sh uso registrar codex raciocinio 25 "auditoria mensal"</span></pre>
+</div></div>
+<div class="step"><div class="b">5</div><div>
+<h3>Open the agent with the profile</h3>
+<p>The script prints the command before running it. With <code>--so-mostrar</code> only prints (useful for checking the flags without using quota).</p>
+<pre><span class="k">bash</span> scripts/duplo.sh claude raciocinio --so-mostrar
+<span class="c"># command: cd ~/meu-cerebro &amp;&amp; claude --model fable --effort high --name duplo:raciocinio</span>
+
+<span class="k">bash</span> scripts/duplo.sh codex rotina --so-mostrar
+<span class="c"># command: codex -C ~/meu-cerebro -m gpt-6-astra -c model_reasoning_effort=\"low\"</span>
+
+<span class="k">bash</span> scripts/duplo.sh codex raciocinio      <span class="c"># actually opens</span></pre>
+</div></div>
+<div class="step"><div class="b">6</div><div>
+<h3>Sync after editing</h3>
+<p>Always edit the canonical version (<code>AGENTS.md</code>, <code>.claude/skills/...</code>). O <code>sync</code> rewrites the other side. <code>--fonte claude</code> reverses the direction in the manual when the good edit is in <code>CLAUDE.md</code>.</p>
+<pre><span class="k">bash</span> scripts/duplo.sh sync                  <span class="c"># AGENTS.md → CLAUDE.md; .claude/skills → .agents/skills</span>
+<span class="k">bash</span> scripts/duplo.sh sync --fonte claude   <span class="c"># CLAUDE.md → AGENTS.md</span>
+<span class="k">bash</span> scripts/duplo.sh verificar             <span class="c"># 0 issue(s)</span></pre>
+</div></div>
+<div class="step"><div class="b">7</div><div>
+<h3>Record usage and read the summary</h3>
+<p>One line per session in <code>registro-uso.md</code> (created from the template the first time). The summary is what drives the quota rule: when the week is tight, step down one level or switch agents.</p>
+<pre><span class="k">bash</span> scripts/duplo.sh uso registrar codex raciocinio 25 <span class="s">"auditoria mensal"</span>
+<span class="k">bash</span> scripts/duplo.sh uso registrar claude rotina 8 <span class="s">"resumo reunião 06/09"</span>
+<span class="k">bash</span> scripts/duplo.sh uso resumo
+<span class="c"># | Agent | Sessions | Minutes |</span>
+<span class="c"># | claude | 1 | 8 |</span>
+<span class="c"># | codex  | 1 | 25 |</span>
+<span class="c"># total: 2 sessions, 33 minutes</span></pre>
+</div></div>
+<div class="step"><div class="b">8</div><div>
+<h3>Agent parity report</h3>
+<p>The skill <code>duplo-verificar</code> runs the <code>verificar</code> and turns the output into a short report with one fix per item. It doesn’t fix anything on its own: it ends by asking if it can apply the changes.</p>
+<pre><span class="k">/duplo-verificar</span>       <span class="c"># Claude Code</span>
+<span class="k">$duplo-verificar</span>       <span class="c"># Codex</span></pre>
+</div></div>
+<h3 style="margin:34px 0 6px">Routing table (summary)</h3>
+<p class="mut" style="margin:0 0 10px">The complete version, with explanations and quota rules, is at <a href="https://github.com/inematds/cerebro-duplo/blob/main/docs/roteamento.md">docs/roteamento.md</a>.</p>
+<div class="tblwrap"><table class="tbl">
+<tr><th>Task</th><th>Agent</th><th>Profile</th></tr>
+<tr><td>Uses a specific MCP (calendar, email, browser)</td><td>what <strong>has the MCP</strong> configured</td><td><code>padrao</code></td></tr>
+<tr><td>Long code, refactoring, connection script</td><td>where the <strong>repo is already open</strong></td><td><code>codigo</code></td></tr>
+<tr><td>Audit, architecture, difficult decision, large wiki</td><td>either one (more quota available)</td><td><code>raciocinio</code></td></tr>
+<tr><td>Find a document, summarize a meeting, draft an email</td><td>either one</td><td><code>rotina</code></td></tr>
+<tr><td>Interview, discovery conversation</td><td>what you’d rather discuss</td><td><code>padrao</code></td></tr>
+<tr><td>Scheduled routine, without supervision</td><td>what already has the scheduling</td><td><code>rotina</code></td></tr>
+</table></div>
+</div></section>
+<section id="exemplos"><div class="wrap">
+<span class="chip">Examples</span>
+<h2>Real outputs</h2>
+<p class="sub">Captured on this machine against <code>test/fixture</code>, a small brain for the kit.</p>
+<div class="ex">
+<div class="card"><h3>Parity broken and fixed</h3><p>One more line in the <code>CLAUDE.md</code> and a skill edited only in the mirror.</p>
+<pre><span class="k">$</span> duplo.sh --dir cerebro verificar
+PROBLEMA: AGENTS.md e CLAUDE.md divergem (diff abaixo)
+    +- linha só no CLAUDE.md
+PROBLEMA: skill 'rotina' difere entre .claude/skills e .agents/skills:
+    Files .claude/skills/rotina/SKILL.md and .agents/skills/rotina/SKILL.md differ
+== resultado: 2 problema(s), 6 aviso(s)
+
+<span class="k">$</span> duplo.sh --dir cerebro sync
+manual: CLAUDE.md gravado a partir de AGENTS.md
+skills: 1 sincronizada(s) .claude/skills -&gt; .agents/skills
+
+<span class="k">$</span> duplo.sh --dir cerebro verificar
+OK: AGENTS.md e CLAUDE.md são idênticos
+OK: 8 skills idênticas nos dois lados
+== resultado: 0 problema(s), 6 aviso(s)</pre></div>
+<div class="card"><h3>Tests</h3><p><code>bash test/testes.sh</code>: 38 assertions covering verify, sync, usage, profiles, and installer.</p>
+<pre>PASS: verificar passa na fixture íntegra
+PASS: verificar falha quando AGENTS.md e CLAUDE.md divergem
+PASS: sync conserta o manual a partir de AGENTS.md
+PASS: verificar acusa skill sem cópia no espelho
+PASS: sync não apaga skill só no espelho
+PASS: uso resumo soma por agente (claude 2 sessões, 45 min)
+PASS: claude --so-mostrar imprime cd + claude --model --effort
+PASS: codex --so-mostrar imprime codex -C -m -c model_reasoning_effort
+PASS: duplo.sh instalado verifica o cérebro com as 10 skills
+...
+== resultado: 38 passaram, 0 falharam</pre></div>
+</div>
+</div></section>
+<section id="roadmap"><div class="wrap">
+<span class="chip">Roadmap</span>
+<h2>What exists and what’s coming</h2>
+<p class="sub">Version 1.0.0 completes the verify → route → record cycle. Everything else is optional and depends on actual usage.</p>
+<div class="phase"><div class="tag">1.0.0</div><div class="d"><strong>Full cycle (done)</strong><span><code>duplo.sh</code> with check, sync, claude/codex by profile, usage; skills <code>qual-agente</code> e <code>duplo-verificar</code>; 4 profiles; installer; 38 tests; 6 documents.</span></div></div>
+<div class="phase"><div class="tag">next</div><div class="d"><strong>Pre-commit hook ready</strong><span>Optional script that installs the <code>verificar</code> like pre-commit in the versioned brain (today it’s a snippet in <code>docs/paridade.md</code>).</span></div></div>
+<div class="phase"><div class="tag">next</div><div class="d"><strong>Third agent</strong><span>Block <code>DUPLO_&lt;AGENTE&gt;_*</code> in the profiles and <code>cmd_&lt;agente&gt;</code> in the script for any runtime that can read <code>AGENTS.md</code> (the path is in <code>docs/migracao.md</code>).</span></div></div>
+<div class="phase"><div class="tag">idea</div><div class="d"><strong>Weekly summary as a routine</strong><span>One <code>/rotina</code> from the kit that runs <code>uso resumo</code> every Friday and records the reading in <code>rotinas/registro.md</code>.</span></div></div>
+</div></section>
+<footer>
+<div class="wrap">
+<div class="pill">bash</div><div class="pill">Claude Code</div><div class="pill">Codex CLI</div><div class="pill">astra-2cerebro</div><div class="pill">MIT</div>
+<p style="margin-top:18px">cerebro-duplo · built on the kit <a href="https://github.com/inematds/astra-2cerebro">astra-2cerebro</a> ·
+      <a href="https://github.com/inematds/cerebro-duplo">github.com/inematds/cerebro-duplo</a> ·
+      <a href="https://inema.club">INEMA.CLUB</a></p>
+</div>
+</footer>
+<script>
+  (function(){
+    var KEY='cerebro-duplo-theme';
+    var b=document.body, t=document.getElementById('themeToggle');
+    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
+    t.addEventListener('click',function(){
+      var light=b.classList.toggle('light');
+      t.textContent=light?'☀️':'🌙';
+      localStorage.setItem(KEY, light?'light':'dark');
+    });
+  })();
+</script>
+</body>
+</html>
