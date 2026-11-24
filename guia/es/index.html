@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>cerebro-duplo — un cerebro, dos agentes</title>
+<title>cerebro-duplo â€” un cerebro, dos agentes</title>
 <meta content="Usa el mismo segundo cerebro (kit astra-2cerebro) con Claude Code y Codex: enrutamiento por perfil, paridad de manuales y skills, registro de uso y cuota. Bash puro, sin dependencias." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -37,8 +37,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -90,7 +90,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-  /* tabelas do guia (mesmas variáveis, sem cor nova) */
+  /* tabelas do guia (mesmas variÃ¡veis, sem cor nova) */
   .tbl{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
   .tbl th,.tbl td{border:1px solid var(--line);padding:.55em .8em;text-align:left;vertical-align:top}
   .tbl th{background:var(--bg2);font-family:Sora;font-weight:600;font-size:.82rem}
@@ -98,78 +98,78 @@
   .tblwrap{overflow-x:auto}
   .ex .card pre{margin:.6em 0 0}
 </style>
-<link href="https://inematds.github.io/cerebro-duplo/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/cerebro-duplo/guia/en/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/cerebro-duplo/guia/es/" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<link href="https://linnoff88-dev.github.io/ hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/ hreflang="es" rel="alternate"/></head>
+<body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
 <nav><div class="wrap">
-<a class="brand" href="#top"><span class="emoji">🧠</span> cerebro-duplo</a>
+<a class="brand" href="#top"><span class="emoji">ðŸ§ </span> cerebro-duplo</a>
 <span class="sep">|</span>
 <span class="clubpro">
-<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="ARCKHÉ" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 <span class="sep">-</span>
-<a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a>
+<a class="pro" href="https://ARCKHÉ.pro" rel="noopener" target="_blank">PRO</a>
 </span>
 <div class="links">
-<a class="sec" href="#oque">Qué es</a>
-<a class="sec" href="#fluxo">Cómo funciona</a>
-<a class="sec" href="#guia">Guía de uso</a>
+<a class="sec" href="#oque">QuÃ© es</a>
+<a class="sec" href="#fluxo">CÃ³mo funciona</a>
+<a class="sec" href="#guia">GuÃ­a de uso</a>
 <a class="sec" href="#exemplos">Ejemplos</a>
 <a class="sec" href="#roadmap">Roadmap</a>
-<button aria-label="Cambiar tema" class="tgl" id="themeToggle" title="Cambiar tema">🌙</button>
-<a class="btn" href="https://github.com/inematds/cerebro-duplo" rel="noopener" target="_blank">GitHub</a>
+<button aria-label="Cambiar tema" class="tgl" id="themeToggle" title="Cambiar tema">ðŸŒ™</button>
+<a class="btn" href="https://github.com/linnoff88-dev/cerebro-duplo" rel="noopener" target="_blank">GitHub</a>
 </div>
 </div></nav>
 <header class="hero" id="top">
 <div class="glow"></div>
 <div class="wrap">
 <div>
-<span class="chip">Playbook + CLI · Claude Code × Codex</span>
+<span class="chip">Playbook + CLI Â· Claude Code Ã— Codex</span>
 <h1>Un cerebro, <span class="amb">dos agentes</span></h1>
 <p class="lead">Usa el mismo segundo cerebro con Claude Code y Codex: el agente y el modelo adecuados para cada tarea, manuales y skills siempre iguales, uso registrado. Bash puro, sin dependencias.</p>
 <div class="cta">
-<a class="btn" href="#guia">Empezar la guía</a>
-<a class="btn ghost" href="https://github.com/inematds/cerebro-duplo" rel="noopener" target="_blank">Ver en GitHub</a>
+<a class="btn" href="#guia">Empezar la guÃ­a</a>
+<a class="btn ghost" href="https://github.com/linnoff88-dev/cerebro-duplo" rel="noopener" target="_blank">Ver en GitHub</a>
 </div>
 </div>
-<figure><img alt="Un cerebro con luz ámbar conectado por haces a dos terminales de computadora" src="../assets/hero.jpg"/></figure>
+<figure><img alt="Un cerebro con luz Ã¡mbar conectado por haces a dos terminales de computadora" src="../assets/hero.jpg"/></figure>
 </div>
 </header>
 <section id="oque"><div class="wrap">
-<span class="chip">Qué es</span>
+<span class="chip">QuÃ© es</span>
 <h2>El mismo cerebro, sin convertirse en dos</h2>
-<p class="sub">Tu segundo cerebro (la carpeta Markdown del kit astra-2cerebro) puede ser leído por Claude Code y Codex. Cada uno entra por una puerta diferente: <code>CLAUDE.md</code> e <code>.claude/skills</code> de un lado, <code>AGENTS.md</code> e <code>.agents/skills</code> en el otro. cerebro-duplo mantiene iguales las interfaces y decide cuál usar.</p>
+<p class="sub">Tu segundo cerebro (la carpeta Markdown del kit astra-2cerebro) puede ser leÃ­do por Claude Code y Codex. Cada uno entra por una puerta diferente: <code>CLAUDE.md</code> e <code>.claude/skills</code> de un lado, <code>AGENTS.md</code> e <code>.agents/skills</code> en el otro. cerebro-duplo mantiene iguales las interfaces y decide cuÃ¡l usar.</p>
 <div class="grid g3">
-<div class="card"><h3>🪞 Paridad</h3><p><code>duplo.sh verificar</code> comprueba que <code>AGENTS.md</code> = <code>CLAUDE.md</code>, que cada skill está reflejada byte por byte y que cada una tiene el <code>openai.yaml</code> de Codex. <code>sync</code> lo corrige. La skill <code>duplo-verificar</code> informa y propone, sin hacer cambios por sí sola.</p></div>
-<div class="card"><h3>🧭 Enrutamiento</h3><p>La skill <code>qual-agente</code> lee la solicitud, elige agente + modelo + esfuerzo con una tabla (MCP configurado, repo abierto, razonamiento pesado, tarea rutinaria barata) y devuelve el comando. Los perfiles <code>.env</code> guardan el modelo y el esfuerzo por tipo de tarea.</p></div>
-<div class="card"><h3>📒 Uso y cuota</h3><p><code>uso registrar</code> anota cada sesión en <code>registro-uso.md</code>; <code>uso resumo</code> suma por agente y perfil. Sin inventar precios: aquí, minutos y sesiones; el dinero, en la tabla del proveedor.</p></div>
+<div class="card"><h3>ðŸªž Paridad</h3><p><code>duplo.sh verificar</code> comprueba que <code>AGENTS.md</code> = <code>CLAUDE.md</code>, que cada skill estÃ¡ reflejada byte por byte y que cada una tiene el <code>openai.yaml</code> de Codex. <code>sync</code> lo corrige. La skill <code>duplo-verificar</code> informa y propone, sin hacer cambios por sÃ­ sola.</p></div>
+<div class="card"><h3>ðŸ§­ Enrutamiento</h3><p>La skill <code>qual-agente</code> lee la solicitud, elige agente + modelo + esfuerzo con una tabla (MCP configurado, repo abierto, razonamiento pesado, tarea rutinaria barata) y devuelve el comando. Los perfiles <code>.env</code> guardan el modelo y el esfuerzo por tipo de tarea.</p></div>
+<div class="card"><h3>ðŸ“’ Uso y cuota</h3><p><code>uso registrar</code> anota cada sesiÃ³n en <code>registro-uso.md</code>; <code>uso resumo</code> suma por agente y perfil. Sin inventar precios: aquÃ­, minutos y sesiones; el dinero, en la tabla del proveedor.</p></div>
 </div>
 </div></section>
 <section id="fluxo"><div class="wrap">
-<span class="chip">Cómo funciona</span>
+<span class="chip">CÃ³mo funciona</span>
 <h2>Del pedido al registro</h2>
-<p class="sub">Un ciclo corto, repetido en cada sesión. Las flags de modelo y esfuerzo son las reales de ambos CLI (leídas de <code>--help</code>): <code>--model</code>/<code>--effort</code> en Claude Code, <code>-m</code>/<code>-c model_reasoning_effort</code> en Codex.</p>
+<p class="sub">Un ciclo corto, repetido en cada sesiÃ³n. Las flags de modelo y esfuerzo son las reales de ambos CLI (leÃ­das de <code>--help</code>): <code>--model</code>/<code>--effort</code> en Claude Code, <code>-m</code>/<code>-c model_reasoning_effort</code> en Codex.</p>
 <div class="flow">
-<span>solicitud</span><span class="arr">→</span>
-<span>/qual-agente o $qual-agente</span><span class="arr">→</span>
-<span>agente + perfil</span><span class="arr">→</span>
-<span>duplo.sh claude|codex &lt;perfil&gt;</span><span class="arr">→</span>
-<span>trabajo en el cerebro</span><span class="arr">→</span>
-<span>duplo.sh sync</span><span class="arr">→</span>
+<span>solicitud</span><span class="arr">â†’</span>
+<span>/qual-agente o $qual-agente</span><span class="arr">â†’</span>
+<span>agente + perfil</span><span class="arr">â†’</span>
+<span>duplo.sh claude|codex &lt;perfil&gt;</span><span class="arr">â†’</span>
+<span>trabajo en el cerebro</span><span class="arr">â†’</span>
+<span>duplo.sh sync</span><span class="arr">â†’</span>
 <span>duplo.sh uso registrar</span>
 </div>
 <div class="grid g4" style="margin-top:26px">
-<div class="card"><div class="num">1</div><h3>Enrutar</h3><p>MCP específico → el agente que lo tiene. Código → donde está abierto el repo. Auditoría, arquitectura, wiki extensa → <code>raciocinio</code>. Buscar, resumir, redactar → <code>rotina</code>.</p></div>
-<div class="card"><div class="num">2</div><h3>Abrir</h3><p><code>duplo.sh claude raciocinio</code> imprime y ejecuta <code>cd cérebro &amp;&amp; claude --model fable --effort high</code>. <code>--so-mostrar</code> solo imprime.</p></div>
-<div class="card"><div class="num">3</div><h3>Sincronizar</h3><p>¿Editaste el manual o una skill? <code>sync</code> vuelve a generar el espejo a partir del canónico (<code>AGENTS.md</code>, <code>.claude/skills</code>). Nunca borra; avisa.</p></div>
-<div class="card"><div class="num">4</div><h3>Registrar</h3><p>Una línea por sesión: agente, perfil, modelo, esfuerzo, minutos, tarea. El jueves, <code>uso resumo</code> indica dónde se fue la cuota.</p></div>
+<div class="card"><div class="num">1</div><h3>Enrutar</h3><p>MCP especÃ­fico â†’ el agente que lo tiene. CÃ³digo â†’ donde estÃ¡ abierto el repo. AuditorÃ­a, arquitectura, wiki extensa â†’ <code>raciocinio</code>. Buscar, resumir, redactar â†’ <code>rotina</code>.</p></div>
+<div class="card"><div class="num">2</div><h3>Abrir</h3><p><code>duplo.sh claude raciocinio</code> imprime y ejecuta <code>cd cÃ©rebro &amp;&amp; claude --model fable --effort high</code>. <code>--so-mostrar</code> solo imprime.</p></div>
+<div class="card"><div class="num">3</div><h3>Sincronizar</h3><p>Â¿Editaste el manual o una skill? <code>sync</code> vuelve a generar el espejo a partir del canÃ³nico (<code>AGENTS.md</code>, <code>.claude/skills</code>). Nunca borra; avisa.</p></div>
+<div class="card"><div class="num">4</div><h3>Registrar</h3><p>Una lÃ­nea por sesiÃ³n: agente, perfil, modelo, esfuerzo, minutos, tarea. El jueves, <code>uso resumo</code> indica dÃ³nde se fue la cuota.</p></div>
 </div>
 </div></section>
 <section id="pre"><div class="wrap">
 <span class="chip">Requisitos previos</span>
 <h2>Lo que debe existir</h2>
-<p class="sub">Un cerebro de astra-2cerebro y bash. Los agentes solo son necesarios al abrir una sesión.</p>
+<p class="sub">Un cerebro de astra-2cerebro y bash. Los agentes solo son necesarios al abrir una sesiÃ³n.</p>
 <div class="grid g3">
-<div class="card"><h3>Un cerebro</h3><p>Carpeta creada por el kit astra-2cerebro, con <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.claude/skills/</code> e <code>.agents/skills/</code>.</p><pre><span class="c"># si todavía no tienes</span>
-<span class="k">git clone</span> <span class="s">https://github.com/inematds/astra-2cerebro.git</span>
+<div class="card"><h3>Un cerebro</h3><p>Carpeta creada por el kit astra-2cerebro, con <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>.claude/skills/</code> e <code>.agents/skills/</code>.</p><pre><span class="c"># si todavÃ­a no tienes</span>
+<span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/astra-2cerebro.git</span>
 <span class="c"># sigue el INSTALAR.md del kit</span></pre></div>
 <div class="card"><h3>bash + coreutils</h3><p>Linux, macOS, Git Bash o WSL. <code>diff</code>, <code>awk</code>, <code>cp</code>. Nada de Node, Python ni paquetes.</p><pre><span class="k">bash</span> --version   <span class="c"># 4+</span>
 <span class="k">diff</span> --version
@@ -179,28 +179,28 @@
 </div>
 </div></section>
 <section id="guia"><div class="wrap">
-<span class="chip">Guía de uso · paso a paso</span>
+<span class="chip">GuÃ­a de uso Â· paso a paso</span>
 <h2>Instalar, verificar, enrutar, registrar</h2>
 <p class="sub">Comandos reales. Reemplaza <code>~/meu-cerebro</code> por la carpeta de tu cerebro.</p>
 <div class="step"><div class="b">1</div><div>
 <h3>Instalar en el cerebro</h3>
 <p>Clona el repo y copia las dos skills en <code>.claude/skills</code> e <code>.agents/skills</code>, e o <code>duplo.sh</code> (con <code>perfis/</code> e <code>modelos/</code>) para <code>scripts/</code>. Ejecuta el <code>verificar</code> al final.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/inematds/cerebro-duplo.git</span>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/cerebro-duplo.git</span>
 <span class="k">cd</span> cerebro-duplo
 <span class="k">bash</span> instalar.sh ~/meu-cerebro</pre>
 </div></div>
 <div class="step"><div class="b">2</div><div>
 <h3>Verificar la paridad</h3>
-<p>Manual idéntico, skills sincronizadas, <code>openai.yaml</code> presente, rutas del manual válidas. Código 1 si hay un PROBLEMA; una ruta rota es solo una ADVERTENCIA (el <code>/iniciar</code> crea varios archivos después).</p>
+<p>Manual idÃ©ntico, skills sincronizadas, <code>openai.yaml</code> presente, rutas del manual vÃ¡lidas. CÃ³digo 1 si hay un PROBLEMA; una ruta rota es solo una ADVERTENCIA (el <code>/iniciar</code> crea varios archivos despuÃ©s).</p>
 <pre><span class="k">cd</span> ~/meu-cerebro
 <span class="k">bash</span> scripts/duplo.sh verificar
-<span class="c"># OK: AGENTS.md y CLAUDE.md son idénticos</span>
-<span class="c"># OK: 10 skills idénticas en ambos lados</span>
+<span class="c"># OK: AGENTS.md y CLAUDE.md son idÃ©nticos</span>
+<span class="c"># OK: 10 skills idÃ©nticas en ambos lados</span>
 <span class="c"># == resultado: 0 problema(s), 6 aviso(s)</span></pre>
 </div></div>
 <div class="step"><div class="b">3</div><div>
 <h3>Ajustar los perfiles a tu plan</h3>
-<p>Los nombres de modelo que vienen en el repo son los de esta máquina. Edita <code>scripts/perfis/*.env</code>. Fuentes confiables: <code>claude --help</code> (aliases <code>fable</code>, <code>opus</code>, <code>sonnet</code>; esfuerzo <code>low</code>…<code>max</code>) y tu <code>~/.codex/config.toml</code>.</p>
+<p>Los nombres de modelo que vienen en el repo son los de esta mÃ¡quina. Edita <code>scripts/perfis/*.env</code>. Fuentes confiables: <code>claude --help</code> (aliases <code>fable</code>, <code>opus</code>, <code>sonnet</code>; esfuerzo <code>low</code>â€¦<code>max</code>) y tu <code>~/.codex/config.toml</code>.</p>
 <pre><span class="k">bash</span> scripts/duplo.sh perfis
 <span class="c">#   codigo       claude: claude-opus-5-5/high     codex: gpt-6-astra/high</span>
 <span class="c">#   predeterminado       claude: sonnet/medium  codex: gpt-6-astra/medium</span>
@@ -209,23 +209,23 @@
 <span class="k">nano</span> scripts/perfis/padrao.env</pre>
 </div></div>
 <div class="step"><div class="b">4</div><div>
-<h3>Preguntar qué agente usar</h3>
-<p>En cualquier sesión. La skill responde en cuatro líneas: agente · perfil · modelo/esfuerzo, dos motivos, el comando y la línea de registro para el final.</p>
+<h3>Preguntar quÃ© agente usar</h3>
+<p>En cualquier sesiÃ³n. La skill responde en cuatro lÃ­neas: agente Â· perfil Â· modelo/esfuerzo, dos motivos, el comando y la lÃ­nea de registro para el final.</p>
 <pre><span class="c"># en Claude Code</span>
-<span class="k">/qual-agente</span> preciso auditar o cérebro, faz um mês que não rodo
+<span class="k">/qual-agente</span> preciso auditar o cÃ©rebro, faz um mÃªs que nÃ£o rodo
 <span class="c"># en Codex</span>
-<span class="k">$qual-agente</span> preciso auditar o cérebro, faz um mês que não rodo
+<span class="k">$qual-agente</span> preciso auditar o cÃ©rebro, faz um mÃªs que nÃ£o rodo
 
-<span class="c"># respuesta típica:</span>
-<span class="c"># codex · raciocinio · gpt-6-astra/high</span>
-<span class="c"># La auditoría requiere un razonamiento intenso: un modelo barato infla la calificación.</span>
-<span class="c"># Codex porque Claude Code ya consumió más cuota esta semana.</span>
+<span class="c"># respuesta tÃ­pica:</span>
+<span class="c"># codex Â· raciocinio Â· gpt-6-astra/high</span>
+<span class="c"># La auditorÃ­a requiere un razonamiento intenso: un modelo barato infla la calificaciÃ³n.</span>
+<span class="c"># Codex porque Claude Code ya consumiÃ³ mÃ¡s cuota esta semana.</span>
 <span class="c"># bash scripts/duplo.sh codex raciocinio</span>
 <span class="c"># al cerrar: bash scripts/duplo.sh uso registrar codex raciocinio 25 "auditoria mensual"</span></pre>
 </div></div>
 <div class="step"><div class="b">5</div><div>
 <h3>Abrir el agente con el perfil</h3>
-<p>El script imprime el comando antes de ejecutarlo. Con <code>--so-mostrar</code> solo imprime (útil para revisar las flags sin gastar cuota).</p>
+<p>El script imprime el comando antes de ejecutarlo. Con <code>--so-mostrar</code> solo imprime (Ãºtil para revisar las flags sin gastar cuota).</p>
 <pre><span class="k">bash</span> scripts/duplo.sh claude raciocinio --so-mostrar
 <span class="c"># comando: cd ~/meu-cerebro &amp;&amp; claude --model fable --effort high --name duplo:raciocinio</span>
 
@@ -235,17 +235,17 @@
 <span class="k">bash</span> scripts/duplo.sh codex raciocinio      <span class="c"># se abre de verdad</span></pre>
 </div></div>
 <div class="step"><div class="b">6</div><div>
-<h3>Sincronizar después de editar</h3>
-<p>Edita siempre el canónico (<code>AGENTS.md</code>, <code>.claude/skills/...</code>). O <code>sync</code> vuelve a generar el otro lado. <code>--fonte claude</code> invierte el sentido del manual cuando la edición buena está en el <code>CLAUDE.md</code>.</p>
-<pre><span class="k">bash</span> scripts/duplo.sh sync                  <span class="c"># AGENTS.md → CLAUDE.md; .claude/skills → .agents/skills</span>
-<span class="k">bash</span> scripts/duplo.sh sync --fonte claude   <span class="c"># CLAUDE.md → AGENTS.md</span>
+<h3>Sincronizar despuÃ©s de editar</h3>
+<p>Edita siempre el canÃ³nico (<code>AGENTS.md</code>, <code>.claude/skills/...</code>). O <code>sync</code> vuelve a generar el otro lado. <code>--fonte claude</code> invierte el sentido del manual cuando la ediciÃ³n buena estÃ¡ en el <code>CLAUDE.md</code>.</p>
+<pre><span class="k">bash</span> scripts/duplo.sh sync                  <span class="c"># AGENTS.md â†’ CLAUDE.md; .claude/skills â†’ .agents/skills</span>
+<span class="k">bash</span> scripts/duplo.sh sync --fonte claude   <span class="c"># CLAUDE.md â†’ AGENTS.md</span>
 <span class="k">bash</span> scripts/duplo.sh verificar             <span class="c"># 0 problema(s)</span></pre>
 </div></div>
 <div class="step"><div class="b">7</div><div>
 <h3>Registrar el uso y leer el resumen</h3>
-<p>Una línea por sesión en <code>registro-uso.md</code> (creado a partir de la plantilla la primera vez). El resumen es lo que alimenta la regla de cuota: si la semana está apretada, se baja un nivel o se cambia de agente.</p>
+<p>Una lÃ­nea por sesiÃ³n en <code>registro-uso.md</code> (creado a partir de la plantilla la primera vez). El resumen es lo que alimenta la regla de cuota: si la semana estÃ¡ apretada, se baja un nivel o se cambia de agente.</p>
 <pre><span class="k">bash</span> scripts/duplo.sh uso registrar codex raciocinio 25 <span class="s">"auditoria mensal"</span>
-<span class="k">bash</span> scripts/duplo.sh uso registrar claude rotina 8 <span class="s">"resumo reunião 06/09"</span>
+<span class="k">bash</span> scripts/duplo.sh uso registrar claude rotina 8 <span class="s">"resumo reuniÃ£o 06/09"</span>
 <span class="k">bash</span> scripts/duplo.sh uso resumo
 <span class="c"># | Agente | Sesiones | Minutos |</span>
 <span class="c"># | claude | 1 | 8 |</span>
@@ -254,31 +254,31 @@
 </div></div>
 <div class="step"><div class="b">8</div><div>
 <h3>Informe de paridad del agente</h3>
-<p>La skill <code>duplo-verificar</code> ejecuta el <code>verificar</code> y convierte la salida en un informe breve con una corrección por elemento. No corrige por sí sola: termina preguntando si puede aplicar los cambios.</p>
+<p>La skill <code>duplo-verificar</code> ejecuta el <code>verificar</code> y convierte la salida en un informe breve con una correcciÃ³n por elemento. No corrige por sÃ­ sola: termina preguntando si puede aplicar los cambios.</p>
 <pre><span class="k">/duplo-verificar</span>       <span class="c"># Claude Code</span>
 <span class="k">$duplo-verificar</span>       <span class="c"># Codex</span></pre>
 </div></div>
 <h3 style="margin:34px 0 6px">Tabla de enrutamiento (resumen)</h3>
-<p class="mut" style="margin:0 0 10px">La versión completa, con justificaciones y reglas de cuota, está en <a href="https://github.com/inematds/cerebro-duplo/blob/main/docs/roteamento.md">docs/roteamento.md</a>.</p>
+<p class="mut" style="margin:0 0 10px">La versiÃ³n completa, con justificaciones y reglas de cuota, estÃ¡ en <a href="https://github.com/linnoff88-dev/cerebro-duplo/blob/main/docs/roteamento.md">docs/roteamento.md</a>.</p>
 <div class="tblwrap"><table class="tbl">
 <tr><th>Tarea</th><th>Agente</th><th>Perfil</th></tr>
-<tr><td>Usa un MCP específico (calendario, correo electrónico, navegador)</td><td>lo que <strong>tiene el MCP</strong> configurado</td><td><code>padrao</code></td></tr>
-<tr><td>Código extenso, refactorización, script de conexión</td><td>dónde el <strong>repo ya está abierto</strong></td><td><code>codigo</code></td></tr>
-<tr><td>Auditoría, arquitectura, decisión difícil, wiki extensa</td><td>cualquiera (con más cuota disponible)</td><td><code>raciocinio</code></td></tr>
-<tr><td>Encontrar un documento, resumir una reunión, redactar un correo</td><td>cualquiera</td><td><code>rotina</code></td></tr>
-<tr><td>Entrevista, conversación de descubrimiento</td><td>con quien prefieres conversar</td><td><code>padrao</code></td></tr>
-<tr><td>Rutina programada, sin supervisión</td><td>lo que ya tiene la programación</td><td><code>rotina</code></td></tr>
+<tr><td>Usa un MCP especÃ­fico (calendario, correo electrÃ³nico, navegador)</td><td>lo que <strong>tiene el MCP</strong> configurado</td><td><code>padrao</code></td></tr>
+<tr><td>CÃ³digo extenso, refactorizaciÃ³n, script de conexiÃ³n</td><td>dÃ³nde el <strong>repo ya estÃ¡ abierto</strong></td><td><code>codigo</code></td></tr>
+<tr><td>AuditorÃ­a, arquitectura, decisiÃ³n difÃ­cil, wiki extensa</td><td>cualquiera (con mÃ¡s cuota disponible)</td><td><code>raciocinio</code></td></tr>
+<tr><td>Encontrar un documento, resumir una reuniÃ³n, redactar un correo</td><td>cualquiera</td><td><code>rotina</code></td></tr>
+<tr><td>Entrevista, conversaciÃ³n de descubrimiento</td><td>con quien prefieres conversar</td><td><code>padrao</code></td></tr>
+<tr><td>Rutina programada, sin supervisiÃ³n</td><td>lo que ya tiene la programaciÃ³n</td><td><code>rotina</code></td></tr>
 </table></div>
 </div></section>
 <section id="exemplos"><div class="wrap">
 <span class="chip">Ejemplos</span>
 <h2>Resultados reales</h2>
-<p class="sub">Capturadas en esta máquina contra <code>test/fixture</code>, un cerebro pequeño del kit.</p>
+<p class="sub">Capturadas en esta mÃ¡quina contra <code>test/fixture</code>, un cerebro pequeÃ±o del kit.</p>
 <div class="ex">
-<div class="card"><h3>Paridad rota y reparada</h3><p>Una línea más en el <code>CLAUDE.md</code> y una skill editada solo en el espejo.</p>
+<div class="card"><h3>Paridad rota y reparada</h3><p>Una lÃ­nea mÃ¡s en el <code>CLAUDE.md</code> y una skill editada solo en el espejo.</p>
 <pre><span class="k">$</span> duplo.sh --dir cerebro verificar
 PROBLEMA: AGENTS.md e CLAUDE.md divergem (diff abaixo)
-    +- linha só no CLAUDE.md
+    +- linha sÃ³ no CLAUDE.md
 PROBLEMA: skill 'rotina' difere entre .claude/skills e .agents/skills:
     Files .claude/skills/rotina/SKILL.md and .agents/skills/rotina/SKILL.md differ
 == resultado: 2 problema(s), 6 aviso(s)
@@ -288,19 +288,19 @@ manual: CLAUDE.md gravado a partir de AGENTS.md
 skills: 1 sincronizada(s) .claude/skills -&gt; .agents/skills
 
 <span class="k">$</span> duplo.sh --dir cerebro verificar
-OK: AGENTS.md e CLAUDE.md são idênticos
-OK: 8 skills idênticas nos dois lados
+OK: AGENTS.md e CLAUDE.md sÃ£o idÃªnticos
+OK: 8 skills idÃªnticas nos dois lados
 == resultado: 0 problema(s), 6 aviso(s)</pre></div>
 <div class="card"><h3>Pruebas</h3><p><code>bash test/testes.sh</code>: 38 aserciones que cubren verificar, sync, uso, perfiles e instalador.</p>
-<pre>PASS: verificar passa na fixture íntegra
+<pre>PASS: verificar passa na fixture Ã­ntegra
 PASS: verificar falha quando AGENTS.md e CLAUDE.md divergem
 PASS: sync conserta o manual a partir de AGENTS.md
-PASS: verificar acusa skill sem cópia no espelho
-PASS: sync não apaga skill só no espelho
-PASS: uso resumo soma por agente (claude 2 sessões, 45 min)
+PASS: verificar acusa skill sem cÃ³pia no espelho
+PASS: sync nÃ£o apaga skill sÃ³ no espelho
+PASS: uso resumo soma por agente (claude 2 sessÃµes, 45 min)
 PASS: claude --so-mostrar imprime cd + claude --model --effort
 PASS: codex --so-mostrar imprime codex -C -m -c model_reasoning_effort
-PASS: duplo.sh instalado verifica o cérebro com as 10 skills
+PASS: duplo.sh instalado verifica o cÃ©rebro com as 10 skills
 ...
 == resultado: 38 passaram, 0 falharam</pre></div>
 </div>
@@ -308,28 +308,28 @@ PASS: duplo.sh instalado verifica o cérebro com as 10 skills
 <section id="roadmap"><div class="wrap">
 <span class="chip">Roadmap</span>
 <h2>Lo que existe y lo que viene</h2>
-<p class="sub">La versión 1.0.0 cierra el ciclo verificar → enrutar → registrar. El resto es opcional y depende del uso real.</p>
+<p class="sub">La versiÃ³n 1.0.0 cierra el ciclo verificar â†’ enrutar â†’ registrar. El resto es opcional y depende del uso real.</p>
 <div class="phase"><div class="tag">1.0.0</div><div class="d"><strong>Ciclo completo (hecho)</strong><span><code>duplo.sh</code> con verificar, sync, claude/codex por perfil, uso; skills <code>qual-agente</code> e <code>duplo-verificar</code>; 4 perfiles; instalador; 38 pruebas; 6 documentos.</span></div></div>
 <div class="phase"><div class="tag">siguiente</div><div class="d"><strong>Hook de pre-commit listo</strong><span>Script opcional que instala el <code>verificar</code> como pre-commit en el cerebro versionado (hoy es un fragmento en <code>docs/paridade.md</code>).</span></div></div>
-<div class="phase"><div class="tag">siguiente</div><div class="d"><strong>Tercer agente</strong><span>Bloque <code>DUPLO_&lt;AGENTE&gt;_*</code> en los perfiles y <code>cmd_&lt;agente&gt;</code> en el script para cualquier runtime que lea <code>AGENTS.md</code> (la ruta está en <code>docs/migracao.md</code>).</span></div></div>
+<div class="phase"><div class="tag">siguiente</div><div class="d"><strong>Tercer agente</strong><span>Bloque <code>DUPLO_&lt;AGENTE&gt;_*</code> en los perfiles y <code>cmd_&lt;agente&gt;</code> en el script para cualquier runtime que lea <code>AGENTS.md</code> (la ruta estÃ¡ en <code>docs/migracao.md</code>).</span></div></div>
 <div class="phase"><div class="tag">idea</div><div class="d"><strong>Resumen semanal como rutina</strong><span>Una <code>/rotina</code> del kit que ejecuta <code>uso resumo</code> cada viernes y anota la lectura en <code>rotinas/registro.md</code>.</span></div></div>
 </div></section>
 <footer>
 <div class="wrap">
 <div class="pill">bash</div><div class="pill">Claude Code</div><div class="pill">Codex CLI</div><div class="pill">astra-2cerebro</div><div class="pill">MIT</div>
-<p style="margin-top:18px">cerebro-duplo · construido sobre el kit <a href="https://github.com/inematds/astra-2cerebro">astra-2cerebro</a> ·
-      <a href="https://github.com/inematds/cerebro-duplo">github.com/inematds/cerebro-duplo</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+<p style="margin-top:18px">cerebro-duplo Â· construido sobre el kit <a href="https://github.com/linnoff88-dev/astra-2cerebro">astra-2cerebro</a> Â·
+      <a href="https://github.com/linnoff88-dev/cerebro-duplo">github.com/linnoff88-dev/cerebro-duplo</a> Â·
+      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <script>
   (function(){
     var KEY='cerebro-duplo-theme';
     var b=document.body, t=document.getElementById('themeToggle');
-    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
+    if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='â˜€ï¸'; }
     t.addEventListener('click',function(){
       var light=b.classList.toggle('light');
-      t.textContent=light?'☀️':'🌙';
+      t.textContent=light?'â˜€ï¸':'ðŸŒ™';
       localStorage.setItem(KEY, light?'light':'dark');
     });
   })();

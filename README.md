@@ -1,14 +1,14 @@
-﻿# cerebro-duplo â€” um cÃ©rebro, dois agentes
+# cerebro-duplo â€” um cÃ©rebro, dois agentes
 
 **ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
 
-Playbook + ferramental para usar **o mesmo segundo cÃ©rebro** (a pasta de Markdown criada pelo kit [astra-2cerebro](https://github.com/inematds/astra-2cerebro)) com o **Claude Code** (modelos Claude) e com o **Codex CLI** (modelos da OpenAI), escolhendo o agente, o modelo e o esforÃ§o certos para cada tarefa, mantendo manuais e skills em paridade, e registrando uso por sessÃ£o.
+Playbook + ferramental para usar **o mesmo segundo cÃ©rebro** (a pasta de Markdown criada pelo kit [astra-2cerebro](https://github.com/linnoff88-dev/astra-2cerebro)) com o **Claude Code** (modelos Claude) e com o **Codex CLI** (modelos da OpenAI), escolhendo o agente, o modelo e o esforÃ§o certos para cada tarefa, mantendo manuais e skills em paridade, e registrando uso por sessÃ£o.
 
 Bash puro. Sem dependÃªncias. VersÃ£o 1.0.0.
 
 ## ðŸ“– Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/cerebro-duplo/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/
 
 ## O problema
 
@@ -100,7 +100,7 @@ Regras de cota: semana apertada â†’ cai um degrau (`raciocinio` â†’ `p
 ## InstalaÃ§Ã£o em 1 minuto
 
 ```bash
-git clone https://github.com/inematds/cerebro-duplo.git
+git clone https://github.com/linnoff88-dev/cerebro-duplo.git
 cd cerebro-duplo
 bash instalar.sh ~/meu-cerebro      # a pasta criada pelo astra-2cerebro
 ```
@@ -168,10 +168,10 @@ O que os testes cobrem:
 
 ## CrÃ©ditos e licenÃ§a
 
-ConstruÃ­do sobre o kit [astra-2cerebro](https://github.com/inematds/astra-2cerebro), que define a estrutura do cÃ©rebro, as 8 skills e a convenÃ§Ã£o `AGENTS.md` = `CLAUDE.md` / `.claude/skills` = `.agents/skills`. O `duplo.sh sync` faz o que o `scripts/sincronizar-skills.sh` do kit faz, mais o manual e a verificaÃ§Ã£o.
+ConstruÃ­do sobre o kit [astra-2cerebro](https://github.com/linnoff88-dev/astra-2cerebro), que define a estrutura do cÃ©rebro, as 8 skills e a convenÃ§Ã£o `AGENTS.md` = `CLAUDE.md` / `.claude/skills` = `.agents/skills`. O `duplo.sh sync` faz o que o `scripts/sincronizar-skills.sh` do kit faz, mais o manual e a verificaÃ§Ã£o.
 
-MIT â€” Copyright (c) 2026 inematds. Veja [LICENSE](LICENSE).
+MIT â€” Copyright (c) 2026 linnoff88-dev. Veja [LICENSE](LICENSE).
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS - Marca Arckhe
+Projeto adaptado da comunidade ARCKHÉ TDS - Marca Arckhe

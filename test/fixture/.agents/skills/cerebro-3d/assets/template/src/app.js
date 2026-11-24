@@ -13,22 +13,22 @@ const DAY = 86400000;
 const params = new URLSearchParams(location.search);
 
 const KIND_LABEL = {
-  meeting: 'reunião', entity: 'empresa / produto', person: 'pessoa', concept: 'conceito', page: 'página', document: 'documento-fonte',
-  sync: 'reunião recorrente', qa: 'perguntas e respostas', 'all-hands': 'reunião geral', planning: 'planejamento', interview: 'entrevista', call: 'chamada', community: 'encontro da comunidade', recording: 'gravação', series: 'série de reuniões',
-  video: 'vídeo', tool: 'ferramenta', technique: 'técnica', comparison: 'comparação',
-  feedback: 'memória de feedback', project: 'memória de projeto', reference: 'memória de referência', user: 'sobre você', note: 'nota',
-  recollection: 'resumo de sessão',
-  app: 'app / ferramenta', business: 'negócio e operação', bucket: 'saída de skill', skill: 'skill', agent: 'agente', other: 'projeto', entidade: 'entidade', conceito: 'conceito', fonte: 'fonte',
+  meeting: 'reuniÃ£o', entity: 'empresa / produto', person: 'pessoa', concept: 'conceito', page: 'pÃ¡gina', document: 'documento-fonte',
+  sync: 'reuniÃ£o recorrente', qa: 'perguntas e respostas', 'all-hands': 'reuniÃ£o geral', planning: 'planejamento', interview: 'entrevista', call: 'chamada', community: 'encontro da comunidade', recording: 'gravaÃ§Ã£o', series: 'sÃ©rie de reuniÃµes',
+  video: 'vÃ­deo', tool: 'ferramenta', technique: 'tÃ©cnica', comparison: 'comparaÃ§Ã£o',
+  feedback: 'memÃ³ria de feedback', project: 'memÃ³ria de projeto', reference: 'memÃ³ria de referÃªncia', user: 'sobre vocÃª', note: 'nota',
+  recollection: 'resumo de sessÃ£o',
+  app: 'app / ferramenta', business: 'negÃ³cio e operaÃ§Ã£o', bucket: 'saÃ­da de skill', skill: 'skill', agent: 'agente', other: 'projeto', entidade: 'entidade', conceito: 'conceito', fonte: 'fonte',
 };
 const FLAG_TEXT = {
-  stale: (n, s) => `Desatualizada: última alteração ${ago(n.updated)} (limite de ${s.staleDays} dias)`,
-  quiet: (n) => `Parada: sem alterações há ${n.ageDays} dias. Arquive ou retome.`,
-  orphan: () => 'Órfã: nada aponta para cá e ela não aponta para nada',
-  stub: (n) => `Esboço: só ${n.words} palavras`,
-  'broken-links': (n) => (n.broken.length === 1 ? '1 link aponta para uma página que não existe' : `${n.broken.length} links apontam para páginas que não existem`),
-  'missing-folder': () => 'Listada no índice, mas a pasta não existe',
-  'not-ingested': () => 'Só transcrição: ainda sem página na wiki. Ingira ou deixe como registro.',
-  archived: () => 'Marcada como arquivada no cabeçalho',
+  stale: (n, s) => `Desatualizada: Ãºltima alteraÃ§Ã£o ${ago(n.updated)} (limite de ${s.staleDays} dias)`,
+  quiet: (n) => `Parada: sem alteraÃ§Ãµes hÃ¡ ${n.ageDays} dias. Arquive ou retome.`,
+  orphan: () => 'Ã“rfÃ£: nada aponta para cÃ¡ e ela nÃ£o aponta para nada',
+  stub: (n) => `EsboÃ§o: sÃ³ ${n.words} palavras`,
+  'broken-links': (n) => (n.broken.length === 1 ? '1 link aponta para uma pÃ¡gina que nÃ£o existe' : `${n.broken.length} links apontam para pÃ¡ginas que nÃ£o existem`),
+  'missing-folder': () => 'Listada no Ã­ndice, mas a pasta nÃ£o existe',
+  'not-ingested': () => 'SÃ³ transcriÃ§Ã£o: ainda sem pÃ¡gina na wiki. Ingira ou deixe como registro.',
+  archived: () => 'Marcada como arquivada no cabeÃ§alho',
 };
 
 let graph;               // ForceGraph3D instance
@@ -50,7 +50,7 @@ let autoRotate = !motionPreference.matches;
 let demo = false, demoNode = null, demoStep = -1, elapsed = 0;
 let growth = null, growthTime = 0, growthVisible = -1, growthLastPaint = -1;
 let growthCameraManual = false;
-let cinematic = false;
+let cARCKHÉtic = false;
 const ambientLinks = new Set(), quietLinks = new Set(), particleLinks = new Set();
 let idleTimer = null;
 let searchIndex = [];
@@ -64,9 +64,9 @@ function ago(ts) {
   const d = Math.round((Date.now() - ts) / DAY);
   if (d <= 0) return 'hoje';
   if (d === 1) return 'ontem';
-  if (d < 30) return `há ${d} dias`;
-  if (d < 365) return `há ${Math.round(d / 30)} meses`;
-  return `há ${(d / 365).toFixed(1)} anos`;
+  if (d < 30) return `hÃ¡ ${d} dias`;
+  if (d < 365) return `hÃ¡ ${Math.round(d / 30)} meses`;
+  return `hÃ¡ ${(d / 365).toFixed(1)} anos`;
 }
 function fmtDate(ts) {
   if (!ts) return '';
@@ -121,13 +121,13 @@ function radiusOf(n) {
 async function main() {
   const res = await fetch('/api/graph');
   data = await res.json();
-  if (!res.ok) throw new Error(data.error || 'Não foi possível carregar o cérebro.');
+  if (!res.ok) throw new Error(data.error || 'NÃ£o foi possÃ­vel carregar o cÃ©rebro.');
   const brainName = data.brain.name;
   document.title = brainName;
   document.querySelector('.brand-name').textContent = brainName;
   document.querySelector('.splash-title').textContent = brainName;
   document.querySelector('.mode-label').textContent = brainName.toUpperCase() + ' / 3D';
-  $('visible-status').textContent = data.warnings?.length ? data.warnings.length + (data.warnings.length === 1 ? ' aviso de fonte' : ' avisos de fonte') + ' no inventário' : 'Conhecimento local · conectado';
+  $('visible-status').textContent = data.warnings?.length ? data.warnings.length + (data.warnings.length === 1 ? ' aviso de fonte' : ' avisos de fonte') + ' no inventÃ¡rio' : 'Conhecimento local Â· conectado';
   for (const s of data.sources) sourceById[s.id] = s;
   activeSources = new Set(data.sources.map((s) => s.id));
   for (const n of data.nodes) nodesById.set(n.id, n);
@@ -142,8 +142,8 @@ async function main() {
   buildSearchIndex();
   renderLegend();
   renderInventory();
-  $('brand-meta').textContent = `${num(data.nodes.length)} notas · ${num(data.links.length)} conexões`;
-  $('splash-stats').textContent = `${num(data.nodes.length)} notas · ${num(data.links.length)} conexões · ${data.sources.length} fontes`;
+  $('brand-meta').textContent = `${num(data.nodes.length)} notas Â· ${num(data.links.length)} conexÃµes`;
+  $('splash-stats').textContent = `${num(data.nodes.length)} notas Â· ${num(data.links.length)} conexÃµes Â· ${data.sources.length} fontes`;
   $('total-notes').textContent = num(data.nodes.length);
   $('total-sources').textContent = data.sources.length;
   $('total-links').textContent = num(data.links.length);
@@ -495,7 +495,7 @@ function onHover(n) {
   if (demo && !growth?.complete) return;
   const hl = $('hover-label');
   if (n && (!selected || n.id !== selected.id)) {
-    hl.innerHTML = `<b>${esc(n.title)}</b><span>${esc(sourceById[n.source].label)} · ${esc(KIND_LABEL[n.kind] || n.kind)}${n.updated ? ' · ' + esc(ago(n.updated)) : ''}${n.flags?.length ? ' · precisa de atenção' : ''}</span>`;
+    hl.innerHTML = `<b>${esc(n.title)}</b><span>${esc(sourceById[n.source].label)} Â· ${esc(KIND_LABEL[n.kind] || n.kind)}${n.updated ? ' Â· ' + esc(ago(n.updated)) : ''}${n.flags?.length ? ' Â· precisa de atenÃ§Ã£o' : ''}</span>`;
     hl.hidden = false;
     document.body.style.cursor = 'pointer';
   } else {
@@ -516,7 +516,7 @@ function renderDrawer(n) {
   d.hidden = false;
   $('inventory').hidden = true;
   const ds = $('d-source');
-  ds.textContent = `${src.label} · ${KIND_LABEL[n.kind] || n.kind}`;
+  ds.textContent = `${src.label} Â· ${KIND_LABEL[n.kind] || n.kind}`;
   ds.style.setProperty('--c', src.color);
   $('d-title').textContent = n.title;
 
@@ -524,28 +524,28 @@ function renderDrawer(n) {
   if (n.updated) meta.push(`<span>atualizada <b>${fmtDate(n.updated)}</b> (${ago(n.updated)})</span>`);
   if (n.created && n.created !== n.updated) meta.push(`<span>criada <b>${fmtDate(n.created)}</b></span>`);
   if (n.words) meta.push(`<span><b>${num(n.words)}</b> palavras</span>`);
-  meta.push(`<span><b>${n.degree}</b> conexões</span>`);
-  if (n.views != null) meta.push(`<span><b>${num(n.views)}</b> visualizações</span>`);
+  meta.push(`<span><b>${n.degree}</b> conexÃµes</span>`);
+  if (n.views != null) meta.push(`<span><b>${num(n.views)}</b> visualizaÃ§Ãµes</span>`);
   if (n.likes != null) meta.push(`<span><b>${num(n.likes)}</b> curtidas</span>`);
   if (n.channel) meta.push(`<span>${esc(n.channel)}</span>`);
   if (n.source === 'meeting' && n.kind !== 'series') {
     if (n.meetingDate) meta.unshift(`<span>realizada <b>${fmtDate(n.meetingDate)}</b> (${ago(n.meetingDate)})</span>`);
-    if (n.seriesGroup || n.series) meta.push(`<span>série <b>${esc(n.seriesGroup || n.series)}</b></span>`);
+    if (n.seriesGroup || n.series) meta.push(`<span>sÃ©rie <b>${esc(n.seriesGroup || n.series)}</b></span>`);
     if (n.duration) meta.push(`<span><b>${n.duration}</b> min</span>`);
-    if (n.transcriptWords) meta.push(`<span>transcrição <b>${num(n.transcriptWords)}</b> palavras</span>`);
-    meta.push(`<span>${n.ingested ? 'com página na wiki' : 'só transcrição'}</span>`);
-    if (n.participants?.length) meta.push(`<span>com <b>${esc(n.participants.slice(0, 8).join(', ') || 'não listados')}</b></span>`);
+    if (n.transcriptWords) meta.push(`<span>transcriÃ§Ã£o <b>${num(n.transcriptWords)}</b> palavras</span>`);
+    meta.push(`<span>${n.ingested ? 'com pÃ¡gina na wiki' : 'sÃ³ transcriÃ§Ã£o'}</span>`);
+    if (n.participants?.length) meta.push(`<span>com <b>${esc(n.participants.slice(0, 8).join(', ') || 'nÃ£o listados')}</b></span>`);
   }
-  if (n.kind === 'series') meta.push(`<span><b>${(n.seriesMembers || []).length}</b> reuniões</span><span><b>${n.ingestedCount || 0}</b> com página</span>`);
+  if (n.kind === 'series') meta.push(`<span><b>${(n.seriesMembers || []).length}</b> reuniÃµes</span><span><b>${n.ingestedCount || 0}</b> com pÃ¡gina</span>`);
   if (n.published && n.kind === 'video') meta.push(`<span>publicado <b>${fmtDate(n.published)}</b></span>`);
   if (n.status) meta.push(`<span>status <b>${esc(n.status)}</b></span>`);
-  if (n.confidence) meta.push(`<span>confiança <b>${esc(n.confidence)}</b></span>`);
+  if (n.confidence) meta.push(`<span>confianÃ§a <b>${esc(n.confidence)}</b></span>`);
   if (n.model) meta.push(`<span>modelo <b>${esc(n.model)}</b></span>`);
   if (n.tags?.length) meta.push(`<span>${n.tags.slice(0, 6).map((t) => '#' + esc(t)).join(' ')}</span>`);
   $('d-meta').innerHTML = meta.join('');
 
   const flags = (n.flags || []).map((f) => `<span class="flag" title="${esc(f)}">${esc(FLAG_TEXT[f] ? FLAG_TEXT[f](n, src) : f)}</span>`);
-  if (!flags.length) flags.push('<span class="flag ok">Saudável: ligada, atual e completa</span>');
+  if (!flags.length) flags.push('<span class="flag ok">SaudÃ¡vel: ligada, atual e completa</span>');
   $('d-flags').innerHTML = flags.join('');
 
   $('d-summary').textContent = n.summary || '';
@@ -557,7 +557,7 @@ function renderDrawer(n) {
   if (n.url) { yt.hidden = false; yt.href = n.url; } else yt.hidden = true;
   const tr = $('d-transcript');
   tr.hidden = !n.transcriptPath;
-  tr.textContent = 'Ler transcrição';
+  tr.textContent = 'Ler transcriÃ§Ã£o';
   $('d-read').hidden = n.kind === 'series' || (n.source === 'meeting' && !n.ingested);
   $('d-reveal').hidden = n.kind === 'series';
 
@@ -576,10 +576,10 @@ function renderDrawer(n) {
     if (!list) continue;
     list.sort((a, b) => b.node.degree - a.node.degree);
     const rows = list.slice(0, 40).map((c) => `<div class="conn" data-id="${esc(c.node.id)}"><span>${esc(c.node.title)}</span><span class="conn-kind">${c.kind === 'link' ? esc(KIND_LABEL[c.node.kind] || c.node.kind) : esc(c.kind)}</span></div>`);
-    if (list.length > 40) rows.push(`<div class="conn muted"><span>… e mais ${list.length - 40}</span></div>`);
+    if (list.length > 40) rows.push(`<div class="conn muted"><span>â€¦ e mais ${list.length - 40}</span></div>`);
     parts.push(`<div class="conn-group"><div class="conn-group-title"><i style="background:${s.color}"></i>${esc(s.label)} (${list.length})</div>${rows.join('')}</div>`);
   }
-  $('d-connections').innerHTML = parts.join('') || '<div class="muted small-text">Sem conexões. Ligue esta nota a partir de outra, ou ela ficará invisível para a recuperação.</div>';
+  $('d-connections').innerHTML = parts.join('') || '<div class="muted small-text">Sem conexÃµes. Ligue esta nota a partir de outra, ou ela ficarÃ¡ invisÃ­vel para a recuperaÃ§Ã£o.</div>';
 
   const bw = $('d-broken-wrap');
   if (n.broken?.length) {
@@ -599,11 +599,11 @@ let shownPart = null;
 async function readNote(n, part = 'note') {
   const wrap = $('d-content-wrap');
   const btn = part === 'transcript' ? $('d-transcript') : $('d-read');
-  const label = part === 'transcript' ? 'Ler transcrição' : 'Ler nota';
+  const label = part === 'transcript' ? 'Ler transcriÃ§Ã£o' : 'Ler nota';
   if (!wrap.hidden && shownPart === part) { wrap.hidden = true; shownPart = null; btn.textContent = label; return; }
   $('d-read').textContent = 'Ler nota';
-  $('d-transcript').textContent = 'Ler transcrição';
-  btn.textContent = 'Carregando…';
+  $('d-transcript').textContent = 'Ler transcriÃ§Ã£o';
+  btn.textContent = 'Carregandoâ€¦';
   const res = await fetch(`/api/node?id=${encodeURIComponent(n.id)}${part === 'transcript' ? '&part=transcript' : ''}`);
   const body = await res.json();
   let md = body.markdown || '';
@@ -615,7 +615,7 @@ async function readNote(n, part = 'note') {
   md = md.replace(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/g, (m, target, alias) => {
     const t = resolveLink(n, target.trim());
     const text = esc(alias || target);
-    return t ? `<a class="wikilink" data-id="${esc(t.id)}">${text}</a>` : `<a class="wikilink dead" title="nenhuma página chamada ${esc(target)}">${text}</a>`;
+    return t ? `<a class="wikilink" data-id="${esc(t.id)}">${text}</a>` : `<a class="wikilink dead" title="nenhuma pÃ¡gina chamada ${esc(target)}">${text}</a>`;
   });
   let html = '';
   try { html = marked.parse(md, { gfm: true, breaks: false }); } catch { html = `<pre>${esc(md)}</pre>`; }
@@ -628,12 +628,12 @@ async function readNote(n, part = 'note') {
     anchor.removeAttribute('href');
     anchor.classList.add('wikilink');
     if (target) anchor.dataset.id = target.id;
-    else { anchor.classList.add('dead'); anchor.title = 'Destino fora do grafo selecionado ou não resolvido'; }
+    else { anchor.classList.add('dead'); anchor.title = 'Destino fora do grafo selecionado ou nÃ£o resolvido'; }
   }
   $('d-path').textContent = body.path || n.path;
   wrap.hidden = false;
   shownPart = part;
-  btn.textContent = part === 'transcript' ? 'Ocultar transcrição' : 'Ocultar nota';
+  btn.textContent = part === 'transcript' ? 'Ocultar transcriÃ§Ã£o' : 'Ocultar nota';
   wrap.scrollIntoView({ behavior: motionPreference.matches ? 'instant' : 'smooth', block: 'start' });
 }
 
@@ -688,7 +688,7 @@ function applyVisibility() {
   computeHighlight(selected || hovered);
   graph.nodeVisibility(displayNode);
   restyleAll();
-  $('visible-status').textContent = `${num(data.nodes.filter(isVisible).length)} notas em exibição`;
+  $('visible-status').textContent = `${num(data.nodes.filter(isVisible).length)} notas em exibiÃ§Ã£o`;
 }
 
 // ---------- inventory ----------
@@ -698,7 +698,7 @@ function renderInventory() {
   const srcs = Object.values(inv.bySource);
   $('inv-notices').textContent = (data.warnings || []).join('\n');
   $('inv-notices').hidden = !(data.warnings || []).length;
-  $('inv-lede').textContent = `${num(inv.totals.nodes)} notas e ${num(inv.totals.links)} conexões em ${srcs.length} fontes, cerca de ${num(Math.round(inv.totals.words / 1000))} mil palavras. Clique em uma fonte para vê-la sozinha. Todas as listas abaixo são clicáveis.`;
+  $('inv-lede').textContent = `${num(inv.totals.nodes)} notas e ${num(inv.totals.links)} conexÃµes em ${srcs.length} fontes, cerca de ${num(Math.round(inv.totals.words / 1000))} mil palavras. Clique em uma fonte para vÃª-la sozinha. Todas as listas abaixo sÃ£o clicÃ¡veis.`;
 
   $('inv-sources').innerHTML = srcs.map((s) => {
     const kinds = Object.entries(s.kinds).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span>${v} ${esc(KIND_LABEL[k] || k)}</span>`).join('');
@@ -710,7 +710,7 @@ function renderInventory() {
         <span>mais nova <b>${s.newest ? ago(s.newest) : '?'}</b></span>
         <span>mais antiga <b>${s.oldest ? ago(s.oldest) : '?'}</b></span>
         ${s.words ? `<span><b>${num(Math.round(s.words / 1000))} mil</b> palavras</span>` : ''}
-        <span class="${s.flagged ? 'warn' : ''}"><b>${s.flagged}</b> precisam de atenção</span>
+        <span class="${s.flagged ? 'warn' : ''}"><b>${s.flagged}</b> precisam de atenÃ§Ã£o</span>
         <span title="${esc(s.root)}">${esc(shortPath(s.root))}</span>
       </div>
     </div>`;
@@ -722,18 +722,18 @@ function renderInventory() {
     activeSources = activeSources.size === 1 && activeSources.has(id) ? new Set(data.sources.map((s) => s.id)) : new Set([id]);
     syncLegend();
     applyVisibility();
-    toast(activeSources.size === 1 ? `Mostrando só ${sourceById[id].label}` : 'Mostrando tudo');
+    toast(activeSources.size === 1 ? `Mostrando sÃ³ ${sourceById[id].label}` : 'Mostrando tudo');
   });
 
   const yt = inv.youtube || {};
   if (yt.videos) {
     const pct = Math.round((yt.transcribed / yt.videos) * 100);
     $('inv-youtube').innerHTML = `
-      <div class="section-head"><span>Cobertura do YouTube</span><span class="count">${pct}% do canal está no cérebro</span></div>
+      <div class="section-head"><span>Cobertura do YouTube</span><span class="count">${pct}% do canal estÃ¡ no cÃ©rebro</span></div>
       <div class="yt-grid">
-        <div class="yt-tile"><div class="l">Vídeos do canal</div><div class="v">${num(yt.videos)}</div><div class="m">${num(yt.subscribers)} inscritos</div></div>
-        <div class="yt-tile"><div class="l">Transcritos</div><div class="v">${num(yt.transcribed)}</div><div class="m">páginas na wiki</div></div>
-        <div class="yt-tile"><div class="l">Não ingeridos</div><div class="v">${num(yt.videos - yt.transcribed)}</div><div class="m">ingerir com /wiki</div></div>
+        <div class="yt-tile"><div class="l">VÃ­deos do canal</div><div class="v">${num(yt.videos)}</div><div class="m">${num(yt.subscribers)} inscritos</div></div>
+        <div class="yt-tile"><div class="l">Transcritos</div><div class="v">${num(yt.transcribed)}</div><div class="m">pÃ¡ginas na wiki</div></div>
+        <div class="yt-tile"><div class="l">NÃ£o ingeridos</div><div class="v">${num(yt.videos - yt.transcribed)}</div><div class="m">ingerir com /wiki</div></div>
       </div>
       <div class="coverage"><i style="width:${pct}%"></i></div>`;
   } else $('inv-youtube').hidden = true;
@@ -741,28 +741,28 @@ function renderInventory() {
   const mt = inv.meetings;
   if (mt && mt.total) {
     const gapDays = mt.lastIngested ? Math.round((Date.now() - mt.lastIngested) / DAY) : null;
-    const rows = mt.series.map((s) => `<div class="hrow" data-id="${esc(s.hub)}"><i style="background:var(--meeting)"></i><span class="t">${esc(s.series)}</span><span class="a">${s.total} · ${s.ingested} na wiki · ${s.first ? fmtDate(s.first).slice(0, 7) : ''} a ${s.last ? fmtDate(s.last).slice(0, 7) : ''}</span></div>`).join('');
+    const rows = mt.series.map((s) => `<div class="hrow" data-id="${esc(s.hub)}"><i style="background:var(--meeting)"></i><span class="t">${esc(s.series)}</span><span class="a">${s.total} Â· ${s.ingested} na wiki Â· ${s.first ? fmtDate(s.first).slice(0, 7) : ''} a ${s.last ? fmtDate(s.last).slice(0, 7) : ''}</span></div>`).join('');
     $('inv-meetings').innerHTML = `
-      <div class="section-head"><span>Reuniões</span><span class="count">${num(mt.total)} reuniões · ${num(Math.round(mt.minutes / 60))} horas</span></div>
+      <div class="section-head"><span>ReuniÃµes</span><span class="count">${num(mt.total)} reuniÃµes Â· ${num(Math.round(mt.minutes / 60))} horas</span></div>
       <div class="yt-grid">
-        <div class="yt-tile"><div class="l">Com página</div><div class="v">${num(mt.ingested)}</div><div class="m">páginas da wiki com transcrição</div></div>
-        <div class="yt-tile"><div class="l">Só transcrição</div><div class="v">${num(mt.transcriptOnly)}</div><div class="m">ainda sem página na wiki</div></div>
-        <div class="yt-tile"><div class="l">Última página</div><div class="v">${gapDays == null ? '?' : gapDays + 'd'}</div><div class="m">${mt.lastIngested ? 'atrás, ' + fmtDate(mt.lastIngested) : 'nunca'}</div></div>
+        <div class="yt-tile"><div class="l">Com pÃ¡gina</div><div class="v">${num(mt.ingested)}</div><div class="m">pÃ¡ginas da wiki com transcriÃ§Ã£o</div></div>
+        <div class="yt-tile"><div class="l">SÃ³ transcriÃ§Ã£o</div><div class="v">${num(mt.transcriptOnly)}</div><div class="m">ainda sem pÃ¡gina na wiki</div></div>
+        <div class="yt-tile"><div class="l">Ãšltima pÃ¡gina</div><div class="v">${gapDays == null ? '?' : gapDays + 'd'}</div><div class="m">${mt.lastIngested ? 'atrÃ¡s, ' + fmtDate(mt.lastIngested) : 'nunca'}</div></div>
       </div>
       <div class="coverage"><i style="width:${Math.round((mt.ingested / mt.total) * 100)}%;background:var(--meeting);box-shadow:0 0 12px var(--meeting)"></i></div>
-      <p class="muted small-text" style="margin:10px 0 4px">${fmtDate(mt.first)} a ${fmtDate(mt.last)}. Cada série abaixo é um nó central no grafo; clique para abrir.</p>
+      <p class="muted small-text" style="margin:10px 0 4px">${fmtDate(mt.first)} a ${fmtDate(mt.last)}. Cada sÃ©rie abaixo Ã© um nÃ³ central no grafo; clique para abrir.</p>
       <div class="rows" style="max-height:none">${rows}</div>`;
   } else $('inv-meetings').hidden = true;
 
   const flagDefs = [
-    ['not-ingested', 'Reuniões sem página', 'A transcrição está nas fontes, mas não existe página na wiki. Ingira as que importam; o resto pode ficar como registro.'],
-    ['stale', 'Páginas desatualizadas', 'Páginas vivas sem atualização além do limite. Releia e atualize, ou arquive.'],
-    ['quiet', 'Projetos parados', 'Sem alterações há 60 dias. Mova para arquivo/ e tire do índice, ou retome.'],
-    ['broken-links', 'Links quebrados', 'Nenhum destino inequívoco nas fontes selecionadas. Confira o link ou adicione a fonte que falta.'],
-    ['orphan', 'Órfãs', 'Nada aponta para estas. A recuperação nunca vai achá-las seguindo links.'],
-    ['stub', 'Esboços', 'Menos de 60 palavras. Amplie se for útil, ou arquive.'],
-    ['missing-folder', 'Pastas ausentes', 'Listadas no índice de projetos, mas a pasta sumiu.'],
-    ['archived', 'Marcadas como arquivadas', 'O cabeçalho diz arquivada; considere mover o arquivo.'],
+    ['not-ingested', 'ReuniÃµes sem pÃ¡gina', 'A transcriÃ§Ã£o estÃ¡ nas fontes, mas nÃ£o existe pÃ¡gina na wiki. Ingira as que importam; o resto pode ficar como registro.'],
+    ['stale', 'PÃ¡ginas desatualizadas', 'PÃ¡ginas vivas sem atualizaÃ§Ã£o alÃ©m do limite. Releia e atualize, ou arquive.'],
+    ['quiet', 'Projetos parados', 'Sem alteraÃ§Ãµes hÃ¡ 60 dias. Mova para arquivo/ e tire do Ã­ndice, ou retome.'],
+    ['broken-links', 'Links quebrados', 'Nenhum destino inequÃ­voco nas fontes selecionadas. Confira o link ou adicione a fonte que falta.'],
+    ['orphan', 'Ã“rfÃ£s', 'Nada aponta para estas. A recuperaÃ§Ã£o nunca vai achÃ¡-las seguindo links.'],
+    ['stub', 'EsboÃ§os', 'Menos de 60 palavras. Amplie se for Ãºtil, ou arquive.'],
+    ['missing-folder', 'Pastas ausentes', 'Listadas no Ã­ndice de projetos, mas a pasta sumiu.'],
+    ['archived', 'Marcadas como arquivadas', 'O cabeÃ§alho diz arquivada; considere mover o arquivo.'],
   ];
   let total = 0;
   $('inv-health').innerHTML = flagDefs.filter(([key]) => ['stale','orphan','stub','broken-links'].includes(key)).map(([key, title, blurb]) => {
@@ -779,16 +779,16 @@ function renderInventory() {
 
   const nav = inv.navigation || [];
   $('inv-nav-count').textContent = String(nav.length);
-  $('inv-nav').innerHTML = nav.map((n) => `<div class="nav-row" data-path="${esc(n.path)}"><span>${esc(n.title)}</span><span class="a">${esc(n.path.split('/').pop())} · ${n.updated ? ago(n.updated) : ''}</span></div>`).join('');
+  $('inv-nav').innerHTML = nav.map((n) => `<div class="nav-row" data-path="${esc(n.path)}"><span>${esc(n.title)}</span><span class="a">${esc(n.path.split('/').pop())} Â· ${n.updated ? ago(n.updated) : ''}</span></div>`).join('');
 
   $('inv-foot').innerHTML = `<span>grafo gerado em ${new Date(inv.generatedAt).toLocaleString('pt-BR')}</span><button class="link-btn" id="btn-rebuild">Reconstruir do disco</button>`;
 }
 
 function shortPath(p) {
   const norm = String(p).split('\\').join('/');
-  if (/\/\.claude\/projects\//.test(norm)) return '~/.claude/projects/…/memory';
+  if (/\/\.claude\/projects\//.test(norm)) return '~/.claude/projects/â€¦/memory';
   const parts = norm.split('/');
-  return parts.length > 3 ? '…/' + parts.slice(-2).join('/') : norm;
+  return parts.length > 3 ? 'â€¦/' + parts.slice(-2).join('/') : norm;
 }
 
 // ---------- search ----------
@@ -826,7 +826,7 @@ function renderSearch(list, q) {
   const box = $('search-results');
   if (!q.trim()) { box.hidden = true; return; }
   box.hidden = false;
-  if (!list.length) { box.innerHTML = '<div class="result-empty">Nenhuma nota corresponde. Tente uma pessoa, uma ferramenta ou um título.</div>'; return; }
+  if (!list.length) { box.innerHTML = '<div class="result-empty">Nenhuma nota corresponde. Tente uma pessoa, uma ferramenta ou um tÃ­tulo.</div>'; return; }
   box.innerHTML = list.map((n, i) => `
     <div class="result ${i === searchActive ? 'active' : ''}" data-id="${esc(n.id)}">
       <span class="result-dot" style="background:${colorOf(n)}"></span>
@@ -904,12 +904,12 @@ function updateDemo() {
     const sourceCount = new Set(live.map((r) => r.node.source)).size;
     $('growth-count').textContent = num(live.length);
     $('demo-source').textContent = `O crescimento de ${data.brain.name}`;
-    $('demo-title').textContent = growthTime < 1.2 ? 'Começa com uma ideia.' : growthTime < 4 ? 'Depois, uma conexão.' : growthTime < 12 ? 'Ideias viram ramos.' : growthTime < 22 ? 'O conhecimento se acumula.' : progress < 1 ? 'Um segundo cérebro toma forma.' : 'Seu cérebro inteiro. Conectado.';
-    $('demo-detail').textContent = `${sourceCount} ${sourceCount === 1 ? 'fonte' : 'fontes'} · ${num(live.length)} de ${num(growth.records.length)} notas salvas`;
+    $('demo-title').textContent = growthTime < 1.2 ? 'ComeÃ§a com uma ideia.' : growthTime < 4 ? 'Depois, uma conexÃ£o.' : growthTime < 12 ? 'Ideias viram ramos.' : growthTime < 22 ? 'O conhecimento se acumula.' : progress < 1 ? 'Um segundo cÃ©rebro toma forma.' : 'Seu cÃ©rebro inteiro. Conectado.';
+    $('demo-detail').textContent = `${sourceCount} ${sourceCount === 1 ? 'fonte' : 'fontes'} Â· ${num(live.length)} de ${num(growth.records.length)} notas salvas`;
     $('demo-progress').style.setProperty('--progress',`${progress*100}%`);
     $('demo-progress').setAttribute('aria-valuenow',String(Math.round(progress*100)));
     $('demo-caption').style.setProperty('--demo-color','#67e8f9');
-    $('visible-status').textContent = `${num(live.length)} notas em exibição`;
+    $('visible-status').textContent = `${num(live.length)} notas em exibiÃ§Ã£o`;
   }
   if (progress === 1) {
     growth.complete = true;
@@ -932,12 +932,12 @@ function setMotion(value) {
   graph.linkDirectionalParticles(particlesFor);
   document.body.classList.toggle('motion-paused', !value);
 }
-function toggleCinema() {
-  cinematic = !cinematic;
-  document.body.classList.toggle('cinematic', cinematic);
-  $('btn-cinema').textContent = cinematic ? 'Sair do cinema' : 'Cinema';
-  $('btn-cinema').setAttribute('aria-pressed', String(cinematic));
-  if (cinematic) { if (selected) clearSelection(); $('inventory').hidden = true; }
+function toggleCARCKHÉ() {
+  cARCKHÉtic = !cARCKHÉtic;
+  document.body.classList.toggle('cARCKHÉtic', cARCKHÉtic);
+  $('btn-cARCKHÉ').textContent = cARCKHÉtic ? 'Sair do cARCKHÉ' : 'CARCKHÉ';
+  $('btn-cARCKHÉ').setAttribute('aria-pressed', String(cARCKHÉtic));
+  if (cARCKHÉtic) { if (selected) clearSelection(); $('inventory').hidden = true; }
 }
 
 function wireUi() {
@@ -966,13 +966,13 @@ function wireUi() {
     const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '');
     if (e.key === '/' && !typing) { e.preventDefault(); input.focus(); input.select(); }
     else if (e.key === 'Escape' && !typing) {
-      if (cinematic) toggleCinema();
+      if (cARCKHÉtic) toggleCARCKHÉ();
       else if (demo) stopDemo();
       else if (!$('inventory').hidden) $('inventory').hidden = true;
       else if (selected) clearSelection();
     }
     else if (!typing && e.key.toLowerCase() === 'd') toggleDemo();
-    else if (!typing && e.key.toLowerCase() === 'c') toggleCinema();
+    else if (!typing && e.key.toLowerCase() === 'c') toggleCARCKHÉ();
     else if (!typing && e.code === 'Space' && document.activeElement === document.body) { e.preventDefault(); setMotion(!autoRotate); }
   });
 
@@ -986,7 +986,7 @@ function wireUi() {
   });
   $('btn-reset').addEventListener('click', resetView);
   $('btn-demo').addEventListener('click', toggleDemo);
-  $('btn-cinema').addEventListener('click', toggleCinema);
+  $('btn-cARCKHÉ').addEventListener('click', toggleCARCKHÉ);
   $('btn-sources').addEventListener('click', () => {
     const open = document.body.classList.toggle('sources-open');
     $('btn-sources').setAttribute('aria-expanded', String(open));
@@ -996,7 +996,7 @@ function wireUi() {
     setMotion(!autoRotate);
     toast(autoRotate ? 'Movimento ligado' : 'Movimento pausado');
   });
-  $('toggle-attention').addEventListener('change', (e) => { attentionOnly = e.target.checked; applyVisibility(); if (attentionOnly) toast('Mostrando só notas que precisam de atenção'); });
+  $('toggle-attention').addEventListener('change', (e) => { attentionOnly = e.target.checked; applyVisibility(); if (attentionOnly) toast('Mostrando sÃ³ notas que precisam de atenÃ§Ã£o'); });
   $('toggle-labels').addEventListener('change', (e) => { allLabels = e.target.checked; for (const n of data.nodes) applyNodeStyle(n); });
 
   $('d-read').addEventListener('click', () => selected && readNote(selected, 'note'));
@@ -1017,7 +1017,7 @@ function wireUi() {
     const nav = e.target.closest('.nav-row');
     if (nav) { toast(nav.dataset.path, 3500); return; }
     if (e.target.id === 'btn-rebuild') {
-      e.target.textContent = 'Reconstruindo…';
+      e.target.textContent = 'Reconstruindoâ€¦';
       await fetch('/api/graph?rebuild=1');
       location.reload();
     }
