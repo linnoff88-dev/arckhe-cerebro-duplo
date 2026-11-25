@@ -5,7 +5,7 @@
 # conteúdo. Passe nomes de skills para sincronizar só essas; sem argumentos, sincroniza todas.
 #
 # O script nunca apaga. Se uma skill foi aposentada em .claude/skills, ele avisa para você
-# mover a cópia antiga de .agents/skills para arquivo/ à mão.
+# mover a cópia antiga de .agents/skills para arquivo/ à mêo.
 
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -26,13 +26,13 @@ fi
 
 for nome in "${nomes[@]}"; do
   if [ ! -d "$ORIGEM/$nome" ]; then
-    echo "ERRO: skill não encontrada em $ORIGEM/$nome" >&2
+    echo "ERRO: skill nêo encontrada em $ORIGEM/$nome" >&2
     exit 1
   fi
   rm -rf "$DESTINO/$nome"
   cp -R "$ORIGEM/$nome" "$DESTINO/$nome"
   rm -rf "$DESTINO/$nome/node_modules"
-  # Ajusta referências de caminho dentro dos .md (só texto; scripts e binários vão iguais).
+  # Ajusta referências de caminho dentro dos .md (só texto; scripts e binários vêo iguais).
   while IFS= read -r -d '' f; do
     sed -i.bak 's#\.claude/skills/#.agents/skills/#g' "$f" && rm -f "$f.bak"
   done < <(find "$DESTINO/$nome" -name '*.md' -type f -print0)
@@ -45,7 +45,7 @@ if [ "$#" -eq 0 ]; then
     [ -d "$d" ] || continue
     nome="$(basename "$d")"
     if [ ! -d "$ORIGEM/$nome" ]; then
-      echo "AVISO: $DESTINO/$nome não tem origem em $ORIGEM. Se foi aposentada, mova para arquivo/ à mão."
+      echo "AVISO: $DESTINO/$nome nêo tem origem em $ORIGEM. Se foi aposentada, mova para arquivo/ à mêo."
     fi
   done
 fi

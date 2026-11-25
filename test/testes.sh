@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Testes do cerebro-duplo. Rodam duplo.sh contra test/fixture (um cérebro pequeno
-# do kit astra-2cerebro) e contra cópias temporárias que são quebradas de propósito.
+# do kit astra-2cerebro) e contra cópias temporárias que sêo quebradas de propósito.
 #
 # Uso: bash test/testes.sh
 # Sai com 1 se algum teste falhar. Nunca toca em test/fixture.
@@ -12,14 +12,14 @@ DUPLO="$RAIZ/duplo.sh"
 FIXTURE="$RAIZ/test/fixture"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/cerebro-duplo-teste.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
-# Modelo topo fixo nos testes (não depende do ~/.config/inema/modelos.env da máquina).
+# Modelo topo fixo nos testes (nêo depende do ~/.config/inema/modelos.env da máquina).
 export INEMA_CLAUDE_TOPO="claude-opus-5-5"
 
 PASSOU=0; FALHOU=0
 passa() { PASSOU=$((PASSOU + 1)); echo "PASS: $1"; }
 falha() { FALHOU=$((FALHOU + 1)); echo "FAIL: $1"; [ -n "${2:-}" ] && printf '%s\n' "$2" | sed 's/^/      /'; }
 
-# assert <nome> <codigo-esperado> <codigo-obtido> <saida> [padrão-que-deve-aparecer]
+# assert <nome> <codigo-esperado> <codigo-obtido> <saida> [padrêo-que-deve-aparecer]
 assert() {
   local nome="$1" esp="$2" obt="$3" saida="$4" padrao="${5:-}"
   if [ "$esp" != "$obt" ]; then falha "$nome (código esperado $esp, obtido $obt)" "$saida"; return; fi
@@ -48,20 +48,20 @@ assert "sync conserta o manual a partir de AGENTS.md" 0 "$cod" "$saida" "CLAUDE.
 saida="$(bash "$DUPLO" --dir "$C" verificar 2>&1)"; cod=$?
 assert "verificar passa depois do sync do manual" 0 "$cod" "$saida" "0 problema"
 
-# 4. sync --fonte claude leva a edição de CLAUDE.md para AGENTS.md
+# 4. sync --fonte claude leva a ediçêo de CLAUDE.md para AGENTS.md
 echo "- rota nova no CLAUDE.md" >> "$C/CLAUDE.md"
 bash "$DUPLO" --dir "$C" sync --fonte claude >/dev/null 2>&1
 if grep -q "rota nova no CLAUDE.md" "$C/AGENTS.md"; then passa "sync --fonte claude copia CLAUDE.md para AGENTS.md"; else falha "sync --fonte claude copia CLAUDE.md para AGENTS.md"; fi
 
-# 5. quebra as skills: edição no espelho + openai.yaml removido + skill sem cópia
+# 5. quebra as skills: ediçêo no espelho + openai.yaml removido + skill sem cópia
 S="$TMP/skills"; copiar_fixture "$S"
-echo "edição perdida no espelho" >> "$S/.agents/skills/rotina/SKILL.md"
+echo "ediçêo perdida no espelho" >> "$S/.agents/skills/rotina/SKILL.md"
 rm -f "$S/.agents/skills/wiki/agents/openai.yaml"
 rm -rf "$S/.agents/skills/vincular"
 saida="$(bash "$DUPLO" --dir "$S" verificar 2>&1)"; cod=$?
 assert "verificar falha quando skill difere no espelho" 1 "$cod" "$saida" "skill 'rotina' difere"
-assert "verificar acusa openai.yaml faltando" 1 "$cod" "$saida" "wiki não tem agents/openai.yaml"
-assert "verificar acusa skill sem cópia no espelho" 1 "$cod" "$saida" "skill 'vincular' existe em .claude/skills mas não"
+assert "verificar acusa openai.yaml faltando" 1 "$cod" "$saida" "wiki nêo tem agents/openai.yaml"
+assert "verificar acusa skill sem cópia no espelho" 1 "$cod" "$saida" "skill 'vincular' existe em .claude/skills mas nêo"
 
 # 6. sync conserta as skills e verificar volta a passar
 saida="$(bash "$DUPLO" --dir "$S" sync 2>&1)"; cod=$?
@@ -69,22 +69,22 @@ assert "sync sincroniza as skills quebradas" 0 "$cod" "$saida" "3 sincronizada"
 saida="$(bash "$DUPLO" --dir "$S" verificar 2>&1)"; cod=$?
 assert "verificar passa depois do sync das skills" 0 "$cod" "$saida" "8 skills idênticas"
 
-# 7. skill só no espelho: verificar acusa, sync avisa e não apaga
+# 7. skill só no espelho: verificar acusa, sync avisa e nêo apaga
 mkdir -p "$S/.agents/skills/orfa"; echo "---" > "$S/.agents/skills/orfa/SKILL.md"
 saida="$(bash "$DUPLO" --dir "$S" verificar 2>&1)"; cod=$?
 assert "verificar acusa skill só no espelho" 1 "$cod" "$saida" "skill 'orfa' existe só no espelho"
 saida="$(bash "$DUPLO" --dir "$S" sync 2>&1)"; cod=$?
 assert "sync avisa sobre skill só no espelho" 0 "$cod" "$saida" "AVISO: skill 'orfa'"
-if [ -d "$S/.agents/skills/orfa" ]; then passa "sync não apaga skill só no espelho"; else falha "sync não apaga skill só no espelho"; fi
+if [ -d "$S/.agents/skills/orfa" ]; then passa "sync nêo apaga skill só no espelho"; else falha "sync nêo apaga skill só no espelho"; fi
 
 # 8. openai.yaml faltando no canônico também é problema (o sync propaga a falta)
 rm -rf "$S/.agents/skills/orfa"
 rm -f "$S/.claude/skills/evoluir/agents/openai.yaml"
 bash "$DUPLO" --dir "$S" sync >/dev/null 2>&1
 saida="$(bash "$DUPLO" --dir "$S" verificar 2>&1)"; cod=$?
-assert "verificar acusa openai.yaml faltando no canônico" 1 "$cod" "$saida" "evoluir não tem agents/openai.yaml"
+assert "verificar acusa openai.yaml faltando no canônico" 1 "$cod" "$saida" "evoluir nêo tem agents/openai.yaml"
 
-# 9. rota quebrada é aviso, não problema
+# 9. rota quebrada é aviso, nêo problema
 R="$TMP/rotas"; copiar_fixture "$R"
 printf '\n- Coisa nova → `pasta-que-nao-existe/arquivo.md`\n' >> "$R/AGENTS.md"
 cp "$R/AGENTS.md" "$R/CLAUDE.md"
@@ -101,13 +101,13 @@ bash "$DUPLO" --dir "$U" uso registrar codex rotina 10 "resumo | com pipe" >/dev
 saida="$(bash "$DUPLO" --dir "$U" uso resumo 2>&1)"; cod=$?
 assert "uso resumo roda" 0 "$cod" "$saida"
 assert "uso resumo soma por agente (claude 2 sessões, 45 min)" 0 "$cod" "$saida" '\| claude \| 2 \| 45 \|'
-assert "uso resumo soma por agente+perfil (codex/rotina 1 sessão, 10 min)" 0 "$cod" "$saida" '\| codex \| rotina \| 1 \| 10 \|'
+assert "uso resumo soma por agente+perfil (codex/rotina 1 sessêo, 10 min)" 0 "$cod" "$saida" '\| codex \| rotina \| 1 \| 10 \|'
 assert "uso resumo total (3 sessões, 55 min)" 0 "$cod" "$saida" "total: 3 sessões, 55 minutos"
 if grep -q "| claude-opus-5-5 | high | 30 |" "$U/registro-uso.md"; then passa "registro copia modelo/esforço do perfil"; else falha "registro copia modelo/esforço do perfil" "$(cat "$U/registro-uso.md")"; fi
 saida="$(bash "$DUPLO" --dir "$U" uso registrar gemini rotina 5 "x" 2>&1)"; cod=$?
 assert "uso registrar recusa agente desconhecido" 1 "$cod" "$saida" "agente deve ser claude ou codex"
 saida="$(bash "$DUPLO" --dir "$U" uso registrar claude rotina cinco "x" 2>&1)"; cod=$?
-assert "uso registrar recusa minutos não numéricos" 1 "$cod" "$saida" "minutos deve ser inteiro"
+assert "uso registrar recusa minutos nêo numéricos" 1 "$cod" "$saida" "minutos deve ser inteiro"
 
 # 11. claude/codex --so-mostrar imprimem comandos plausíveis sem executar
 saida="$(bash "$DUPLO" --dir "$FIXTURE" claude raciocinio --so-mostrar 2>&1)"; cod=$?
@@ -119,7 +119,7 @@ assert "perfil codigo acrescenta flags extras no codex" 0 "$cod" "$saida" "\-s w
 saida="$(bash "$DUPLO" --dir "$FIXTURE" claude --so-mostrar 2>&1)"; cod=$?
 assert "sem perfil usa o padrao" 0 "$cod" "$saida" "perfil: padrao"
 saida="$(bash "$DUPLO" --dir "$FIXTURE" claude inexistente --so-mostrar 2>&1)"; cod=$?
-assert "perfil inexistente falha e lista os disponíveis" 1 "$cod" "$saida" "perfil 'inexistente' não existe"
+assert "perfil inexistente falha e lista os disponíveis" 1 "$cod" "$saida" "perfil 'inexistente' nêo existe"
 
 # 12. ajuda, perfis, versao, comando desconhecido, --dir inválido
 saida="$(bash "$DUPLO" ajuda 2>&1)"; cod=$?
@@ -131,14 +131,14 @@ assert "versao bate com VERSION" 0 "$cod" "$saida" "cerebro-duplo $(cat "$RAIZ/V
 saida="$(bash "$DUPLO" --dir "$FIXTURE" inventado 2>&1)"; cod=$?
 assert "comando desconhecido sai com 1" 1 "$cod" "$saida" "comando desconhecido"
 saida="$(bash "$DUPLO" --dir "$TMP/nao-existe" verificar 2>&1)"; cod=$?
-assert "--dir inexistente sai com 1" 1 "$cod" "$saida" "não existe"
+assert "--dir inexistente sai com 1" 1 "$cod" "$saida" "nêo existe"
 
 # 13. instalar.sh instala num cérebro e o duplo.sh instalado funciona sozinho
 I="$TMP/instalado"; copiar_fixture "$I"
 saida="$(bash "$RAIZ/instalar.sh" "$I" 2>&1)"; cod=$?
 assert "instalar.sh roda sem erro" 0 "$cod" "$saida" "Instalado em"
 for p in .claude/skills/qual-agente/SKILL.md .agents/skills/qual-agente/agents/openai.yaml .claude/skills/duplo-verificar/SKILL.md .agents/skills/duplo-verificar/SKILL.md scripts/duplo.sh scripts/perfis/raciocinio.env scripts/modelos/registro-uso.md; do
-  [ -f "$I/$p" ] || falha "instalar.sh não criou $p"
+  [ -f "$I/$p" ] || falha "instalar.sh nêo criou $p"
 done
 saida="$(bash "$I/scripts/duplo.sh" --dir "$I" verificar 2>&1)"; cod=$?
 assert "duplo.sh instalado verifica o cérebro com as 10 skills" 0 "$cod" "$saida" "10 skills idênticas"

@@ -1,52 +1,52 @@
 ---
 name: cerebro-3d
-description: Gera um globo 3D interativo e local com o conhecimento salvo no segundo cÃ©rebro (contexto, wiki, projetos, reuniÃµes, memÃ³ria do agente), com busca, leitura de notas, sinalizaÃ§Ã£o de pÃ¡ginas velhas ou Ã³rfÃ£s, modo cARCKHÉ e animaÃ§Ã£o de crescimento. Use quando o usuÃ¡rio disser "cÃ©rebro 3D", "cerebro 3d", "3d brain", "visualizar meu cÃ©rebro", "ver o grafo do conhecimento", ou rodar /cerebro-3d.
+description: Gera um globo 3D interativo e local com o conhecimento salvo no segundo cérebro (contexto, wiki, projetos, reuniões, memória do agente), com busca, leitura de notas, sinalizaçêo de páginas velhas ou órfês, modo cARCKH� e animaçêo de crescimento. Use quando o usuário disser "cérebro 3D", "cerebro 3d", "3d brain", "visualizar meu cérebro", "ver o grafo do conhecimento", ou rodar /cerebro-3d.
 disable-model-invocation: true
-argument-hint: "[nome do cÃ©rebro] [categorias ou pasta do app existente]"
+argument-hint: "[nome do cérebro] [categorias ou pasta do app existente]"
 ---
 
-# CÃ©rebro 3D
+# Cérebro 3D
 
-Transforme os arquivos reais do cÃ©rebro do usuÃ¡rio em um globo 3D local e personalizado. Use o aplicativo pronto que acompanha esta skill; nÃ£o reinvente a aparÃªncia. Preserve a composiÃ§Ã£o esfÃ©rica, as categorias coloridas, o orbe central, as partÃ­culas discretas, o modo cARCKHÉ e a animaÃ§Ã£o de crescimento.
+Transforme os arquivos reais do cérebro do usuário em um globo 3D local e personalizado. Use o aplicativo pronto que acompanha esta skill; nêo reinvente a aparência. Preserve a composiçêo esférica, as categorias coloridas, o orbe central, as partículas discretas, o modo cARCKH� e a animaçêo de crescimento.
 
-Comando: `/cerebro-3d` no Claude Code, `$cerebro-3d` no Codex. A frase "cÃ©rebro 3D" em linguagem natural significa a mesma coisa. Entrada: `$ARGUMENTS` e a conversa. Tudo roda no assistente atual, sem subagentes, serviÃ§os externos, chaves de API ou publicaÃ§Ã£o.
+Comando: `/cerebro-3d` no Claude Code, `$cerebro-3d` no Codex. A frase "cérebro 3D" em linguagem natural significa a mesma coisa. Entrada: `$ARGUMENTS` e a conversa. Tudo roda no assistente atual, sem subagentes, serviços externos, chaves de API ou publicaçêo.
 
-## 1. Localizar o cÃ©rebro e o pacote
+## 1. Localizar o cérebro e o pacote
 
-Leia `AGENTS.md` / `CLAUDE.md` e o Ã­ndice de projetos. EstabeleÃ§a a raiz real do cÃ©rebro; nÃ£o varra uma pasta acima nem a home inteira do usuÃ¡rio. Resolva a pasta desta skill a partir do `SKILL.md` carregado; os caminhos abaixo sÃ£o relativos a ela, esteja em `.claude/skills`, `.agents/skills` ou outro lugar.
+Leia `AGENTS.md` / `CLAUDE.md` e o índice de projetos. Estabeleça a raiz real do cérebro; nêo varra uma pasta acima nem a home inteira do usuário. Resolva a pasta desta skill a partir do `SKILL.md` carregado; os caminhos abaixo sêo relativos a ela, esteja em `.claude/skills`, `.agents/skills` ou outro lugar.
 
-Leia a [especificaÃ§Ã£o](references/especificacao.md) e o [guia de configuraÃ§Ã£o](references/configuracao.md). Confira Node.js 22 ou superior (`node --version`). Se nÃ£o houver Node, explique que Ã© necessÃ¡rio e siga a polÃ­tica do host para instalaÃ§Ã£o.
+Leia a [especificaçêo](references/especificacao.md) e o [guia de configuraçêo](references/configuracao.md). Confira Node.js 22 ou superior (`node --version`). Se nêo houver Node, explique que é necessário e siga a política do host para instalaçêo.
 
-Rode a descoberta de caminhos (lista pastas, nÃ£o lÃª conteÃºdo):
+Rode a descoberta de caminhos (lista pastas, nêo lê conteúdo):
 
 ```text
 node <pasta-da-skill>/scripts/discover.mjs --root <raiz-do-cerebro>
 ```
 
-Use tambÃ©m as rotas do manual para achar pastas personalizadas (wiki, reuniÃµes, vÃ­deos, projetos). NÃ£o assuma que existe pasta com nome de outra pessoa nesta mÃ¡quina.
+Use também as rotas do manual para achar pastas personalizadas (wiki, reuniões, vídeos, projetos). Nêo assuma que existe pasta com nome de outra pessoa nesta máquina.
 
 ## 2. Perguntar nome e categorias
 
-Use a ferramenta de pergunta do host se existir; senÃ£o pergunte em texto. Reaproveite o que jÃ¡ foi dito; nÃ£o repita pergunta respondida.
+Use a ferramenta de pergunta do host se existir; senêo pergunte em texto. Reaproveite o que já foi dito; nêo repita pergunta respondida.
 
-1. **Nome:** "Como vocÃª quer chamar o seu cÃ©rebro 3D?" Aceite o nome exato, como "CÃ©rebro da Maria", "Atlas" ou "Mente do EstÃºdio". NÃ£o escolha um nome por conta prÃ³pria. Um argumento passado jÃ¡ responde.
-2. **Categorias:** "Quais categorias principais vocÃª quer ver?" OfereÃ§a as que foram realmente encontradas, cada uma ao lado do caminho proposto. Exemplos: Contexto, Wiki, Projetos, ReuniÃµes, Entrevistas, MemÃ³ria do Claude, MemÃ³ria do Codex, Skills. O usuÃ¡rio pode renomear, tirar ou adicionar. Sugira de trÃªs a sete para clareza visual; aceite de uma a doze.
+1. **Nome:** "Como você quer chamar o seu cérebro 3D?" Aceite o nome exato, como "Cérebro da Maria", "Atlas" ou "Mente do Estúdio". Nêo escolha um nome por conta própria. Um argumento passado já responde.
+2. **Categorias:** "Quais categorias principais você quer ver?" Ofereça as que foram realmente encontradas, cada uma ao lado do caminho proposto. Exemplos: Contexto, Wiki, Projetos, Reuniões, Entrevistas, Memória do Claude, Memória do Codex, Skills. O usuário pode renomear, tirar ou adicionar. Sugira de três a sete para clareza visual; aceite de uma a doze.
 
-A resposta de categorias aprova os caminhos listados. Para categoria personalizada sem caminho conhecido, pergunte onde vivem os arquivos. NÃ£o chute raÃ­zes de memÃ³ria externa. A memÃ³ria do Codex pode cobrir vÃ¡rios projetos; diga isso ao oferecer. A memÃ³ria do Claude deve apontar para a pasta de memÃ³ria deste cÃ©rebro, nÃ£o para todos os projetos.
+A resposta de categorias aprova os caminhos listados. Para categoria personalizada sem caminho conhecido, pergunte onde vivem os arquivos. Nêo chute raízes de memória externa. A memória do Codex pode cobrir vários projetos; diga isso ao oferecer. A memória do Claude deve apontar para a pasta de memória deste cérebro, nêo para todos os projetos.
 
-Mostre o mapeamento compacto nome / categoria / caminho e siga construindo sem pedir outra confirmaÃ§Ã£o genÃ©rica. Pergunte sÃ³ sobre caminho nÃ£o resolvido, substituiÃ§Ã£o de app existente, ou outra ambiguidade material.
+Mostre o mapeamento compacto nome / categoria / caminho e siga construindo sem pedir outra confirmaçêo genérica. Pergunte só sobre caminho nêo resolvido, substituiçêo de app existente, ou outra ambiguidade material.
 
 ## 3. Montar o app
 
-SaÃ­da padrÃ£o: `<raiz>/apps/cerebro-3d/`. Se jÃ¡ existir, leia o `brain.config.json` e reaproveite. NÃ£o sobrescreva Ã s cegas. Para substituiÃ§Ã£o pedida, mova a versÃ£o anterior para `arquivo/` dentro do prÃ³prio cÃ©rebro. Se a pasta tiver arquivos nÃ£o relacionados, escolha outra ou pergunte.
+Saída padrêo: `<raiz>/apps/cerebro-3d/`. Se já existir, leia o `brain.config.json` e reaproveite. Nêo sobrescreva às cegas. Para substituiçêo pedida, mova a versêo anterior para `arquivo/` dentro do próprio cérebro. Se a pasta tiver arquivos nêo relacionados, escolha outra ou pergunte.
 
-Crie um JSON de configuraÃ§Ã£o em uma pasta de rascunho ignorada dentro do cÃ©rebro, com o esquema do [guia de configuraÃ§Ã£o](references/configuracao.md). Sem corpo de notas. Caminhos relativos para fontes dentro do cÃ©rebro; caminhos explÃ­citos aprovados para fontes externas. Cada categoria com ID Ãºnico, rÃ³tulo, cor, adaptador e um ou mais caminhos reais.
+Crie um JSON de configuraçêo em uma pasta de rascunho ignorada dentro do cérebro, com o esquema do [guia de configuraçêo](references/configuracao.md). Sem corpo de notas. Caminhos relativos para fontes dentro do cérebro; caminhos explícitos aprovados para fontes externas. Cada categoria com ID único, rótulo, cor, adaptador e um ou mais caminhos reais.
 
 ```text
 node <pasta-da-skill>/scripts/scaffold.mjs --root <raiz> --config <config.json> --out apps/cerebro-3d
 ```
 
-Isso copia uma lista explÃ­cita de arquivos do app e escreve a configuraÃ§Ã£o local. Recusa destino existente. O renderizador vem prÃ©-compilado: `node serve.mjs` funciona sem `npm install`. NÃ£o copie `node_modules`, configuraÃ§Ã£o de outro usuÃ¡rio, grafo gerado, capturas de tela, arquivos de memÃ³ria ou logs de sessÃ£o.
+Isso copia uma lista explícita de arquivos do app e escreve a configuraçêo local. Recusa destino existente. O renderizador vem pré-compilado: `node serve.mjs` funciona sem `npm install`. Nêo copie `node_modules`, configuraçêo de outro usuário, grafo gerado, capturas de tela, arquivos de memória ou logs de sessêo.
 
 Na pasta gerada:
 
@@ -55,36 +55,36 @@ node build.mjs
 node serve.mjs
 ```
 
-Inicie o servidor pelo mecanismo normal de execuÃ§Ã£o em segundo plano do host. No Windows, janela oculta. Porta padrÃ£o 4640; se ocupada, escolha uma livre, atualize a configuraÃ§Ã£o deste app e inicie nela. Nunca pare um serviÃ§o que nÃ£o Ã© seu. Mantenha o endereÃ§o em `127.0.0.1`.
+Inicie o servidor pelo mecanismo normal de execuçêo em segundo plano do host. No Windows, janela oculta. Porta padrêo 4640; se ocupada, escolha uma livre, atualize a configuraçêo deste app e inicie nela. Nunca pare um serviço que nêo é seu. Mantenha o endereço em `127.0.0.1`.
 
-Leia as contagens e avisos reais do build. Pasta ausente Ã© problema de configuraÃ§Ã£o para resolver, nÃ£o motivo para inventar nÃ³s. Categoria vazia Ã© permitida e mostrada com honestidade. CÃ©rebro totalmente vazio: explique que precisa de notas salvas; nÃ£o infle com conteÃºdo sintÃ©tico, a menos que o usuÃ¡rio peÃ§a um exemplo rotulado.
+Leia as contagens e avisos reais do build. Pasta ausente é problema de configuraçêo para resolver, nêo motivo para inventar nós. Categoria vazia é permitida e mostrada com honestidade. Cérebro totalmente vazio: explique que precisa de notas salvas; nêo infle com conteúdo sintético, a menos que o usuário peça um exemplo rotulado.
 
-## 4. Preservar o comportamento e a honestidade das conexÃµes
+## 4. Preservar o comportamento e a honestidade das conexões
 
-O renderizador fornecido Ã© o contrato visual. Mantenha:
+O renderizador fornecido é o contrato visual. Mantenha:
 
-- Layout esfÃ©rico estÃ¡vel, cores por fonte, fundo escuro, orbe central brilhante, acentos orbitais discretos.
-- Links Markdown e wikilinks reais, com menÃ§Ãµes por tÃ­tulo exato distinguidas de relaÃ§Ãµes explÃ­citas. Links ambÃ­guos ficam sem resolver.
-- Busca, solo e alternÃ¢ncia de fontes, inventÃ¡rio, sinalizaÃ§Ãµes de saÃºde, leitura de nota, e revelaÃ§Ã£o do arquivo local.
-- **Ver crescimento:** uma ideia central, a primeira conexÃ£o real, ramos brotando dos nÃ³s-pai, crescimento acelerando, e o cÃ©rebro completo em cerca de 29 segundos. Notas desconectadas entram sem arestas inventadas. Ã‰ uma reproduÃ§Ã£o de conectividade, nÃ£o uma cronologia.
-- Orbe central visÃ­vel desde o primeiro quadro. Arrastar, dar zoom ou clicar nÃ£o interrompe o crescimento. A cÃ¢mera do usuÃ¡rio assume o lugar do recuo automÃ¡tico. Repetir reinicia limpo.
-- **CARCKHÉ:** apresentaÃ§Ã£o limpa com o contador ao lado da cena. Pausa de movimento, respeito a "reduzir movimento", controles responsivos, sem rÃ³tulos velhos depois da reproduÃ§Ã£o.
+- Layout esférico estável, cores por fonte, fundo escuro, orbe central brilhante, acentos orbitais discretos.
+- Links Markdown e wikilinks reais, com menções por título exato distinguidas de relações explícitas. Links ambíguos ficam sem resolver.
+- Busca, solo e alternância de fontes, inventário, sinalizações de saúde, leitura de nota, e revelaçêo do arquivo local.
+- **Ver crescimento:** uma ideia central, a primeira conexêo real, ramos brotando dos nós-pai, crescimento acelerando, e o cérebro completo em cerca de 29 segundos. Notas desconectadas entram sem arestas inventadas. �? uma reproduçêo de conectividade, nêo uma cronologia.
+- Orbe central visível desde o primeiro quadro. Arrastar, dar zoom ou clicar nêo interrompe o crescimento. A câmera do usuário assume o lugar do recuo automático. Repetir reinicia limpo.
+- **CARCKH�:** apresentaçêo limpa com o contador ao lado da cena. Pausa de movimento, respeito a "reduzir movimento", controles responsivos, sem rótulos velhos depois da reproduçêo.
 
-Toda interface que carrega nome vem do `brain.config.json`. NÃ£o regenere visuais com modelo de imagem nem troque a cena por um grafo de forÃ§a genÃ©rico. Se precisar mudar cÃ³digo: `npm ci`, edite `src/`, rode `npm run build:js`. Mantenha os avisos de licenÃ§a junto do bundle.
+Toda interface que carrega nome vem do `brain.config.json`. Nêo regenere visuais com modelo de imagem nem troque a cena por um grafo de força genérico. Se precisar mudar código: `npm ci`, edite `src/`, rode `npm run build:js`. Mantenha os avisos de licença junto do bundle.
 
-Os adaptadores padrÃ£o leem Markdown/texto e a memÃ³ria curada do Codex. Para Google Drive, Notion, JSON bruto de reuniÃ£o, bancos de dados, PDFs ou outra fonte nÃ£o suportada: explique a lacuna e use uma exportaÃ§Ã£o local aprovada, ou construa e teste um adaptador. NÃ£o afirme que esses sistemas estÃ£o conectados sÃ³ porque o nome aparece em uma categoria.
+Os adaptadores padrêo leem Markdown/texto e a memória curada do Codex. Para Google Drive, Notion, JSON bruto de reuniêo, bancos de dados, PDFs ou outra fonte nêo suportada: explique a lacuna e use uma exportaçêo local aprovada, ou construa e teste um adaptador. Nêo afirme que esses sistemas estêo conectados só porque o nome aparece em uma categoria.
 
 ## 5. Verificar e entregar
 
-Siga a [lista de aceite](references/aceite.md). Confira o app gerado, nÃ£o sÃ³ o template:
+Siga a [lista de aceite](references/aceite.md). Confira o app gerado, nêo só o template:
 
-1. A API do grafo tem o nome e as categorias pedidas, IDs Ãºnicos, arestas vÃ¡lidas e contagens iguais Ã  varredura.
-2. Leia pelo menos uma nota real de cada categoria nÃ£o vazia, inclusive seÃ§Ãµes exatas da memÃ³ria do Codex. Os originais permanecem intactos.
-3. Confirme o nome na pÃ¡gina e teste busca, solo de fonte, restauraÃ§Ã£o e inventÃ¡rio.
-4. Assista ao inÃ­cio, meio e fim do crescimento. Arraste e dÃª zoom com o contador subindo. Confira orbe inicial, rÃ³tulos limpos, contagem final completa e reinÃ­cio.  Teste cARCKHÉ e pausa.
-5. Inspecione Ã¡rea de trabalho e viewport estreito. NÃ£o manipule o mouse fÃ­sico do usuÃ¡rio; o app desabilita pointer lock. AutomaÃ§Ã£o de navegador deve ser virtual.
-6. Confira erros no console. Se a verificaÃ§Ã£o em navegador nÃ£o for possÃ­vel, diga exatamente quais checagens ficaram sem verificar em vez de afirmar aprovaÃ§Ã£o visual.
+1. A API do grafo tem o nome e as categorias pedidas, IDs únicos, arestas válidas e contagens iguais à varredura.
+2. Leia pelo menos uma nota real de cada categoria nêo vazia, inclusive seções exatas da memória do Codex. Os originais permanecem intactos.
+3. Confirme o nome na página e teste busca, solo de fonte, restauraçêo e inventário.
+4. Assista ao início, meio e fim do crescimento. Arraste e dê zoom com o contador subindo. Confira orbe inicial, rótulos limpos, contagem final completa e reinício.  Teste cARCKH� e pausa.
+5. Inspecione área de trabalho e viewport estreito. Nêo manipule o mouse físico do usuário; o app desabilita pointer lock. Automaçêo de navegador deve ser virtual.
+6. Confira erros no console. Se a verificaçêo em navegador nêo for possível, diga exatamente quais checagens ficaram sem verificar em vez de afirmar aprovaçêo visual.
 
-Adicione uma rota curta para o README do app no Ã­ndice de projetos ou no manual, seguindo as convenÃ§Ãµes do cÃ©rebro. Mantenha `AGENTS.md` e `CLAUDE.md` iguais. NÃ£o guarde configuraÃ§Ã£o privada, dados do grafo ou conteÃºdo de notas em repositÃ³rio pÃºblico. NÃ£o publique nem faÃ§a push sem autorizaÃ§Ã£o.
+Adicione uma rota curta para o README do app no índice de projetos ou no manual, seguindo as convenções do cérebro. Mantenha `AGENTS.md` e `CLAUDE.md` iguais. Nêo guarde configuraçêo privada, dados do grafo ou conteúdo de notas em repositório público. Nêo publique nem faça push sem autorizaçêo.
 
-Termine com: nome do cÃ©rebro, link local, pasta do app, contagens reais de notas e categorias, e as instruÃ§Ãµes mais curtas Ãºteis: **Ver crescimento**, **CARCKHÉ**, arraste para orbitar, role para dar zoom. Mencione lacunas de fonte, se houver.
+Termine com: nome do cérebro, link local, pasta do app, contagens reais de notas e categorias, e as instruções mais curtas úteis: **Ver crescimento**, **CARCKH�**, arraste para orbitar, role para dar zoom. Mencione lacunas de fonte, se houver.

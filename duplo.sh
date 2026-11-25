@@ -3,7 +3,7 @@
 #
 # CLI do cerebro-duplo: verifica e sincroniza a paridade entre Claude Code e
 # Codex dentro de um segundo cérebro (kit astra-2cerebro), abre o agente certo
-# com o perfil certo e registra uso por sessão.
+# com o perfil certo e registra uso por sessêo.
 #
 # Uso: duplo.sh [--dir <cerebro>] <comando> [args]
 # Rode `duplo.sh ajuda` para a lista completa.
@@ -22,7 +22,7 @@ fi
 export INEMA_CLAUDE_TOPO="${INEMA_CLAUDE_TOPO:-}"
 
 # ---------------------------------------------------------------------------
-# Localização dos arquivos do próprio cerebro-duplo
+# Localizaçêo dos arquivos do próprio cerebro-duplo
 # ---------------------------------------------------------------------------
 # O script pode estar no repo (./duplo.sh, com ./perfis e ./modelos ao lado) ou
 # instalado dentro do cérebro (<cerebro>/scripts/duplo.sh, com
@@ -73,7 +73,7 @@ COMANDO="${ARGS[0]:-ajuda}"
 [ ${#ARGS[@]} -gt 0 ] && ARGS=("${ARGS[@]:1}")
 
 DIR="${DIR%/}"
-[ -d "$DIR" ] || erro "pasta do cérebro não existe: $DIR"
+[ -d "$DIR" ] || erro "pasta do cérebro nêo existe: $DIR"
 DIR="$(cd "$DIR" && pwd)"
 
 # ---------------------------------------------------------------------------
@@ -84,26 +84,26 @@ cmd_ajuda() {
 duplo.sh — um cérebro, dois agentes (Claude Code + Codex)
 
 Uso: duplo.sh [--dir <cerebro>] <comando> [args]
-     --dir é opcional; o padrão é a pasta atual.
+     --dir é opcional; o padrêo é a pasta atual.
 
 Comandos
   verificar                    Confere a paridade do cérebro:
-                               - AGENTS.md e CLAUDE.md existem e são idênticos (mostra o diff)
+                               - AGENTS.md e CLAUDE.md existem e sêo idênticos (mostra o diff)
                                - cada skill de .claude/skills tem cópia idêntica em .agents/skills
                                  e vice-versa (ignora node_modules)
                                - cada skill tem SKILL.md e agents/openai.yaml
                                - rotas do manual que apontam para caminho inexistente (AVISO)
-                               Sai com código 1 se houver PROBLEMA. Avisos não mudam o código.
+                               Sai com código 1 se houver PROBLEMA. Avisos nêo mudam o código.
 
   sync [--fonte agents|claude] Torna as cópias idênticas:
-                               - manual: CLAUDE.md a partir de AGENTS.md (padrão) ou o inverso
+                               - manual: CLAUDE.md a partir de AGENTS.md (padrêo) ou o inverso
                                - skills: .claude/skills -> .agents/skills (canônico é .claude)
                                Nunca apaga skill que existe só no espelho; avisa.
 
   claude [perfil] [--so-mostrar]
   codex  [perfil] [--so-mostrar]
                                Abre o agente dentro do cérebro com modelo e esforço do perfil
-                               (perfis/<perfil>.env; padrão: padrao). Imprime o comando antes
+                               (perfis/<perfil>.env; padrêo: padrao). Imprime o comando antes
                                de executar. Com --so-mostrar só imprime.
 
   uso registrar <agente> <perfil> <minutos> "<tarefa>"
@@ -112,7 +112,7 @@ Comandos
   uso resumo                   Resume sessões e minutos por agente e por agente+perfil.
 
   perfis                       Lista os perfis disponíveis.
-  versao                       Mostra a versão.
+  versao                       Mostra a versêo.
   ajuda                        Esta mensagem.
 
 Exemplos
@@ -120,7 +120,7 @@ Exemplos
   duplo.sh --dir ~/meu-cerebro sync --fonte claude
   duplo.sh --dir ~/meu-cerebro claude raciocinio
   duplo.sh --dir ~/meu-cerebro codex rotina --so-mostrar
-  duplo.sh --dir ~/meu-cerebro uso registrar codex rotina 12 "resumo da reunião de segunda"
+  duplo.sh --dir ~/meu-cerebro uso registrar codex rotina 12 "resumo da reuniêo de segunda"
   duplo.sh --dir ~/meu-cerebro uso resumo
 EOF
 }
@@ -131,11 +131,11 @@ EOF
 verificar_manual() {
   local a="$DIR/AGENTS.md" c="$DIR/CLAUDE.md"
   local falta=0
-  [ -f "$a" ] || { problema "AGENTS.md não existe em $DIR"; falta=1; }
-  [ -f "$c" ] || { problema "CLAUDE.md não existe em $DIR"; falta=1; }
+  [ -f "$a" ] || { problema "AGENTS.md nêo existe em $DIR"; falta=1; }
+  [ -f "$c" ] || { problema "CLAUDE.md nêo existe em $DIR"; falta=1; }
   [ "$falta" -eq 1 ] && return 0
   if cmp -s "$a" "$c"; then
-    ok "AGENTS.md e CLAUDE.md são idênticos"
+    ok "AGENTS.md e CLAUDE.md sêo idênticos"
   else
     problema "AGENTS.md e CLAUDE.md divergem (diff abaixo, AGENTS.md à esquerda)"
     diff -u "$a" "$c" | head -60 | sed 's/^/    /' || true
@@ -146,8 +146,8 @@ verificar_manual() {
 verificar_skill_pasta() {
   # $1 = pasta da skill; confere SKILL.md e agents/openai.yaml
   local pasta="$1" rel="${1#$DIR/}"
-  [ -f "$pasta/SKILL.md" ]          || problema "$rel não tem SKILL.md"
-  [ -f "$pasta/agents/openai.yaml" ] || problema "$rel não tem agents/openai.yaml (o Codex precisa dele)"
+  [ -f "$pasta/SKILL.md" ]          || problema "$rel nêo tem SKILL.md"
+  [ -f "$pasta/agents/openai.yaml" ] || problema "$rel nêo tem agents/openai.yaml (o Codex precisa dele)"
 }
 
 verificar_skills() {
@@ -157,8 +157,8 @@ verificar_skills() {
     aviso "nenhuma pasta de skills (.claude/skills nem .agents/skills)"
     return 0
   fi
-  [ -d "$origem" ]  || problema ".claude/skills não existe (o Claude Code não verá skill nenhuma)"
-  [ -d "$espelho" ] || problema ".agents/skills não existe (o Codex não verá skill nenhuma)"
+  [ -d "$origem" ]  || problema ".claude/skills nêo existe (o Claude Code nêo verá skill nenhuma)"
+  [ -d "$espelho" ] || problema ".agents/skills nêo existe (o Codex nêo verá skill nenhuma)"
 
   local total=0 iguais=0
   if [ -d "$origem" ]; then
@@ -168,7 +168,7 @@ verificar_skills() {
       total=$((total + 1))
       verificar_skill_pasta "$origem/$nome"
       if [ ! -d "$espelho/$nome" ]; then
-        problema "skill '$nome' existe em .claude/skills mas não em .agents/skills"
+        problema "skill '$nome' existe em .claude/skills mas nêo em .agents/skills"
         continue
       fi
       verificar_skill_pasta "$espelho/$nome"
@@ -216,7 +216,7 @@ verificar_rotas() {
   if [ "$quebradas" -eq 0 ]; then
     ok "$checadas rotas do manual apontam para caminhos existentes"
   else
-    echo "    (rotas quebradas são AVISO: o /iniciar cria vários desses arquivos depois; use /vincular para corrigir as demais)"
+    echo "    (rotas quebradas sêo AVISO: o /iniciar cria vários desses arquivos depois; use /vincular para corrigir as demais)"
   fi
 }
 
@@ -235,16 +235,16 @@ cmd_verificar() {
 cmd_sync() {
   local a="$DIR/AGENTS.md" c="$DIR/CLAUDE.md"
   case "$FONTE" in
-    agents) [ -f "$a" ] || erro "AGENTS.md não existe; use --fonte claude"
+    agents) [ -f "$a" ] || erro "AGENTS.md nêo existe; use --fonte claude"
             if cmp -s "$a" "$c" 2>/dev/null; then echo "manual: já idêntico"; else cp "$a" "$c"; echo "manual: CLAUDE.md gravado a partir de AGENTS.md"; fi ;;
-    claude) [ -f "$c" ] || erro "CLAUDE.md não existe; use --fonte agents"
+    claude) [ -f "$c" ] || erro "CLAUDE.md nêo existe; use --fonte agents"
             if cmp -s "$a" "$c" 2>/dev/null; then echo "manual: já idêntico"; else cp "$c" "$a"; echo "manual: AGENTS.md gravado a partir de CLAUDE.md"; fi ;;
     *) erro "--fonte deve ser agents ou claude (recebi: $FONTE)" ;;
   esac
 
   local origem="$DIR/.claude/skills" espelho="$DIR/.agents/skills"
   if [ ! -d "$origem" ]; then
-    aviso ".claude/skills não existe; nada para sincronizar (o canônico é .claude/skills)"
+    aviso ".claude/skills nêo existe; nada para sincronizar (o canônico é .claude/skills)"
     return 0
   fi
   mkdir -p "$espelho"
@@ -264,7 +264,7 @@ cmd_sync() {
   for d in "$espelho"/*/; do
     [ -d "$d" ] || continue
     nome="$(basename "$d")"
-    [ -d "$origem/$nome" ] || aviso "skill '$nome' existe só em .agents/skills; não apaguei. Se ainda vale, copie para .claude/skills; se foi aposentada, mova para arquivo/."
+    [ -d "$origem/$nome" ] || aviso "skill '$nome' existe só em .agents/skills; nêo apaguei. Se ainda vale, copie para .claude/skills; se foi aposentada, mova para arquivo/."
   done
   return 0
 }
@@ -274,9 +274,9 @@ cmd_sync() {
 # ---------------------------------------------------------------------------
 carregar_perfil() {
   local perfil="$1" pasta
-  pasta="$(achar_pasta perfis)" || erro "pasta perfis/ não encontrada ao lado de duplo.sh (rode instalar.sh ou defina DUPLO_HOME)"
+  pasta="$(achar_pasta perfis)" || erro "pasta perfis/ nêo encontrada ao lado de duplo.sh (rode instalar.sh ou defina DUPLO_HOME)"
   local arq="$pasta/$perfil.env"
-  [ -f "$arq" ] || erro "perfil '$perfil' não existe. Disponíveis: $(ls "$pasta" | sed 's/\.env$//' | tr '\n' ' ')"
+  [ -f "$arq" ] || erro "perfil '$perfil' nêo existe. Disponíveis: $(ls "$pasta" | sed 's/\.env$//' | tr '\n' ' ')"
   # shellcheck disable=SC1090
   . "$arq"
   PERFIL_ARQ="$arq"
@@ -284,7 +284,7 @@ carregar_perfil() {
 
 cmd_perfis() {
   local pasta
-  pasta="$(achar_pasta perfis)" || erro "pasta perfis/ não encontrada"
+  pasta="$(achar_pasta perfis)" || erro "pasta perfis/ nêo encontrada"
   echo "perfis em $pasta:"
   for f in "$pasta"/*.env; do
     [ -f "$f" ] || continue
@@ -301,14 +301,14 @@ cmd_claude() {
   local perfil="${1:-padrao}"
   carregar_perfil "$perfil"
   # Claude Code 2.1.x: --model <alias|nome>, --effort <low|medium|high|xhigh|max>,
-  # --name <nome da sessão>. Não há flag de diretório: entra-se na pasta antes.
+  # --name <nome da sessêo>. Nêo há flag de diretório: entra-se na pasta antes.
   local cmd=(claude --model "${DUPLO_CLAUDE_MODELO}" --effort "${DUPLO_CLAUDE_ESFORCO}" --name "duplo:$perfil")
   # shellcheck disable=SC2206
   [ -n "${DUPLO_CLAUDE_EXTRA:-}" ] && cmd+=(${DUPLO_CLAUDE_EXTRA})
   echo "perfil: $perfil ($PERFIL_ARQ)"
   printf 'comando: cd %q && ' "$DIR"; mostrar_cmd "${cmd[@]}"
   [ "$SO_MOSTRAR" -eq 1 ] && return 0
-  command -v claude >/dev/null 2>&1 || erro "claude não está no PATH"
+  command -v claude >/dev/null 2>&1 || erro "claude nêo está no PATH"
   cd "$DIR" && exec "${cmd[@]}"
 }
 
@@ -323,7 +323,7 @@ cmd_codex() {
   echo "perfil: $perfil ($PERFIL_ARQ)"
   printf 'comando: '; mostrar_cmd "${cmd[@]}"
   [ "$SO_MOSTRAR" -eq 1 ] && return 0
-  command -v codex >/dev/null 2>&1 || erro "codex não está no PATH"
+  command -v codex >/dev/null 2>&1 || erro "codex nêo está no PATH"
   exec "${cmd[@]}"
 }
 
@@ -341,8 +341,8 @@ template_registro() {
   cat <<'EOF'
 # Registro de uso — cerebro-duplo
 
-Uma linha por sessão. Preenchido por `duplo.sh uso registrar` (ou à mão).
-Custo em dinheiro não fica aqui: consulte a tabela do provedor e o painel da conta.
+Uma linha por sessêo. Preenchido por `duplo.sh uso registrar` (ou à mêo).
+Custo em dinheiro nêo fica aqui: consulte a tabela do provedor e o painel da conta.
 `duplo.sh uso resumo` soma sessões e minutos por agente e por perfil.
 
 | Data e hora | Agente | Perfil | Modelo | Esforço | Minutos | Tarefa |
@@ -371,7 +371,7 @@ cmd_uso() {
       echo "registrado: $agente/$perfil $minutos min — $tarefa"
       ;;
     resumo)
-      [ -f "$REGISTRO" ] || erro "não há $REGISTRO ainda; registre uma sessão primeiro"
+      [ -f "$REGISTRO" ] || erro "nêo há $REGISTRO ainda; registre uma sessêo primeiro"
       echo "== resumo de uso — $REGISTRO"
       awk -F'|' '
         /^\| *[0-9]{4}-[0-9]{2}-[0-9]{2}/ {
@@ -383,7 +383,7 @@ cmd_uso() {
           st++; mt+=min
         }
         END {
-          if (st == 0) { print "nenhuma sessão registrada"; exit }
+          if (st == 0) { print "nenhuma sessêo registrada"; exit }
           print ""
           print "| Agente | Sessões | Minutos |"; print "|---|---|---|"
           n=asorti(sa, ka); for (i=1;i<=n;i++) { a=ka[i]; printf "| %s | %d | %d |\n", a, sa[a], ma[a] }
@@ -398,7 +398,7 @@ cmd_uso() {
   esac
 }
 
-# Fallback sem asorti (awk que não é gawk).
+# Fallback sem asorti (awk que nêo é gawk).
 cmd_uso_resumo_portavel() {
   awk -F'|' '
     /^\| *[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]/ {
@@ -408,7 +408,7 @@ cmd_uso_resumo_portavel() {
       sa[ag]++; ma[ag]+=min; k=ag "|" pf; sp[k]++; mp[k]+=min; st++; mt+=min
     }
     END {
-      if (st == 0) { print "nenhuma sessão registrada"; exit }
+      if (st == 0) { print "nenhuma sessêo registrada"; exit }
       print ""; print "| Agente | Sessões | Minutos |"; print "|---|---|---|"
       for (a in sa) printf "| %s | %d | %d |\n", a, sa[a], ma[a]
       print ""; print "| Agente | Perfil | Sessões | Minutos |"; print "|---|---|---|---|"

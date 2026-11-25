@@ -1,13 +1,13 @@
 # Registro de decisões
 
-Registro cronológico do que foi decidido e por quê. O `/evoluir` escreve aqui a especificação de cada melhoria. Você também pode pedir "registre essa decisão" a qualquer momento.
+Registro cronológico do que foi decidido e por quê. O `/evoluir` escreve aqui a especificaçêo de cada melhoria. Você também pode pedir "registre essa decisêo" a qualquer momento.
 
 **Formato de cada entrada:**
 
 ```
 ## AAAA-MM-DD: Título curto
 
-**Decisão:** o que foi decidido.
+**Decisêo:** o que foi decidido.
 
 **Por quê:** o raciocínio, as restrições e o que faria você mudar de ideia.
 

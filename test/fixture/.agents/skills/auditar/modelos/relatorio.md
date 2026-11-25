@@ -20,21 +20,21 @@ notas:
 
 # Auditoria: <cérebro e data>
 
-## Conclusão e escopo
+## Conclusêo e escopo
 
-<O que funciona, a discrepância mais importante, runtimes / fluxos / domínios / sondagens inspecionados, contagens, exclusões e limites de verificação. Marque rodada parcial explicitamente.>
+<O que funciona, a discrepância mais importante, runtimes / fluxos / domínios / sondagens inspecionados, contagens, exclusões e limites de verificaçêo. Marque rodada parcial explicitamente.>
 
 ## Achados em AGENTS.md / CLAUDE.md
 
-<Manuais verificados / ausentes / não verificados, comparação, IDs e referências de arquivo, cobertura, e se algum manual foi alterado.>
+<Manuais verificados / ausentes / nêo verificados, comparaçêo, IDs e referências de arquivo, cobertura, e se algum manual foi alterado.>
 
 ## Compatibilidade e rotas
 
-<Matriz e achados únicos agrupados por defeito confirmado, lacuna de verificação, diferença intencional e oportunidade.>
+<Matriz e achados únicos agrupados por defeito confirmado, lacuna de verificaçêo, diferença intencional e oportunidade.>
 
 ## Sondagens de rota
 
-<As cinco perguntas, rotas tentadas, fontes, e resultado direto / busca / não achado.>
+<As cinco perguntas, rotas tentadas, fontes, e resultado direto / busca / nêo achado.>
 
 ## O que funciona
 
@@ -42,7 +42,7 @@ notas:
 
 ## Confiabilidade verificada
 
-<Os 20 critérios com pontos, quatro subtotais, bruto, tetos com motivo, final e estágio. Distinga defeito de não verificado. Mede confiabilidade verificada, não utilidade geral.>
+<Os 20 critérios com pontos, quatro subtotais, bruto, tetos com motivo, final e estágio. Distinga defeito de nêo verificado. Mede confiabilidade verificada, nêo utilidade geral.>
 
 ## Progresso desde a auditoria anterior
 
@@ -50,9 +50,9 @@ notas:
 
 ## Registro de achados
 
-| ID | Classe | Alvo / runtime | Primeira observação | Status anterior | Status atual | Última verificação | Evidência | Critério de conclusão |
+| ID | Classe | Alvo / runtime | Primeira observaçêo | Status anterior | Status atual | Última verificaçêo | Evidência | Critério de conclusêo |
 |---|---|---|---|---|---|---|---|---|
 
 ## Principais melhorias e próxima rodada
 
-<Até três ações conserto / verificar / opcional, com benefício, IDs e critérios de aceite. Prompt pronto para /evoluir. Limites de verificação em aberto.>
+<Até três ações conserto / verificar / opcional, com benefício, IDs e critérios de aceite. Prompt pronto para /evoluir. Limites de verificaçêo em aberto.>

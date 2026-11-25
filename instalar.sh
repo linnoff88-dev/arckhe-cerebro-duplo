@@ -10,7 +10,7 @@
 #   - copia perfis/ e modelos/ para <cerebro>/scripts/perfis e <cerebro>/scripts/modelos
 #     (o duplo.sh procura essas pastas ao lado dele)
 #   - roda duplo.sh verificar no final
-# Não apaga nada. Se já existir, sobrescreve só os arquivos do cerebro-duplo.
+# Nêo apaga nada. Se já existir, sobrescreve só os arquivos do cerebro-duplo.
 
 set -euo pipefail
 
@@ -18,11 +18,11 @@ AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CEREBRO="${1:-}"
 
 [ -n "$CEREBRO" ] || { echo "Uso: bash instalar.sh <pasta-do-cerebro>" >&2; exit 1; }
-[ -d "$CEREBRO" ] || { echo "ERRO: pasta não existe: $CEREBRO" >&2; exit 1; }
+[ -d "$CEREBRO" ] || { echo "ERRO: pasta nêo existe: $CEREBRO" >&2; exit 1; }
 CEREBRO="$(cd "$CEREBRO" && pwd)"
 
 if [ ! -f "$CEREBRO/AGENTS.md" ] && [ ! -f "$CEREBRO/CLAUDE.md" ]; then
-  echo "AVISO: $CEREBRO não tem AGENTS.md nem CLAUDE.md. É mesmo um cérebro do astra-2cerebro? Continuando assim mesmo."
+  echo "AVISO: $CEREBRO nêo tem AGENTS.md nem CLAUDE.md. É mesmo um cérebro do astra-2cerebro? Continuando assim mesmo."
 fi
 
 for skill in qual-agente duplo-verificar; do

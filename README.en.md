@@ -1,6 +1,6 @@
 ﻿# cerebro-duplo â€” one brain, two agents
 
-**ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
+**ðŸ‡§ðŸ‡· [Português](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [Espaê±ol](README.es.md)**
 
 Playbook + tools for using **the same second brain** (the Markdown folder created by the [astra-2cerebro](https://github.com/linnoff88-dev/astra-2cerebro) kit) with **Claude Code** (Claude models) and **Codex CLI** (OpenAI models), choosing the right agent, model, and effort for each task, keeping manuals and skills in sync, and logging usage by session.
 
@@ -32,8 +32,8 @@ cerebro-duplo solves all three:
 
 ```
 meu-cerebro/
-â”œâ”€â”€ AGENTS.md  â•â• idÃªnticos â•â•  CLAUDE.md          â† duplo.sh verificar / sync
-â”œâ”€â”€ .claude/skills/  â•â• idÃªnticas â•â•  .agents/skills/
+â”œâ”€â”€ AGENTS.md  â•â• idênticos â•â•  CLAUDE.md          â† duplo.sh verificar / sync
+â”œâ”€â”€ .claude/skills/  â•â• idênticas â•â•  .agents/skills/
 â”‚     â”œâ”€â”€ qual-agente/        â† decides agent, model, effort
 â”‚     â”œâ”€â”€ duplo-verificar/    â† parity report
 â”‚     â””â”€â”€ (the 8 astra-2cerebro skills)
@@ -158,7 +158,7 @@ What the tests cover:
 ## Documentation
 
 - [INSTALAR.md](INSTALAR.md) â€” installation, updates, instructions for the agent.
-- [docs/comparativo-runtimes.md](docs/comparativo-runtimes.md) â€” Claude Code Ã— Codex: manual, skills, invocation, MCP, memory, scheduling, actual flags, limitations.
+- [docs/comparativo-runtimes.md](docs/comparativo-runtimes.md) â€” Claude Code ê— Codex: manual, skills, invocation, MCP, memory, scheduling, actual flags, limitations.
 - [docs/roteamento.md](docs/roteamento.md) â€” the complete routing table with justifications.
 - [docs/paridade.md](docs/paridade.md) â€” why the manuals need to be identical, what breaks, checklist.
 - [docs/custo-e-cota.md](docs/custo-e-cota.md) â€” usage log, how to read it, how to choose levels.
