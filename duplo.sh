@@ -14,12 +14,12 @@ set -euo pipefail
 
 DUPLO_VERSAO="1.1.0"
 
-# Modelo Claude "topo" central do ecossistema INEMA (~/.config/inema/modelos.env).
-# Os perfis usam ${INEMA_CLAUDE_TOPO:-opus}: sem o arquivo, cai no alias `opus`.
-if [ -z "${INEMA_CLAUDE_TOPO:-}" ] && [ -f "$HOME/.config/inema/modelos.env" ]; then
-  INEMA_CLAUDE_TOPO="$(sed -n 's/^INEMA_CLAUDE_TOPO=//p' "$HOME/.config/inema/modelos.env" | head -1)"
+# Modelo Claude "topo" central do ecossistema ARCKHÉ (~/.config/ARCKHÉ/modelos.env).
+# Os perfis usam ${ARCKHÉ_CLAUDE_TOPO:-opus}: sem o arquivo, cai no alias `opus`.
+if [ -z "${ARCKHÉ_CLAUDE_TOPO:-}" ] && [ -f "$HOME/.config/ARCKHÉ/modelos.env" ]; then
+  ARCKHÉ_CLAUDE_TOPO="$(sed -n 's/^ARCKHÉ_CLAUDE_TOPO=//p' "$HOME/.config/ARCKHÉ/modelos.env" | head -1)"
 fi
-export INEMA_CLAUDE_TOPO="${INEMA_CLAUDE_TOPO:-}"
+export ARCKHÉ_CLAUDE_TOPO="${ARCKHÉ_CLAUDE_TOPO:-}"
 
 # ---------------------------------------------------------------------------
 # Localizaçêo dos arquivos do próprio cerebro-duplo

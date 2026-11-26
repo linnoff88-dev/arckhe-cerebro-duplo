@@ -12,8 +12,8 @@ DUPLO="$RAIZ/duplo.sh"
 FIXTURE="$RAIZ/test/fixture"
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/cerebro-duplo-teste.XXXXXX")"
 trap 'rm -rf "$TMP"' EXIT
-# Modelo topo fixo nos testes (nêo depende do ~/.config/inema/modelos.env da máquina).
-export INEMA_CLAUDE_TOPO="claude-opus-5-5"
+# Modelo topo fixo nos testes (nêo depende do ~/.config/ARCKHÉ/modelos.env da máquina).
+export ARCKHÉ_CLAUDE_TOPO="claude-opus-5-5"
 
 PASSOU=0; FALHOU=0
 passa() { PASSOU=$((PASSOU + 1)); echo "PASS: $1"; }
