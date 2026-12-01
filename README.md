@@ -1,4 +1,4 @@
-[![arckhe-cerebro-duplo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-cerebro-duplo/)
+[![arckhe-cerebro-duplo — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-cerebro-duplo/guia/index.html)
 
 # cerebro-duplo — um cérebro, dois agentes
 
