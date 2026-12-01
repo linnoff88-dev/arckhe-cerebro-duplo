@@ -8,7 +8,7 @@ Pure Bash. No dependencies. Version 1.0.0.
 
 ## ðŸ“– User guide
 
-Complete guide (landing page + walkthrough): **https://linnoff88-dev.github.io/
+Complete guide (landing page + walkthrough): **https://linnoff88-dev.github.io/arckhe-cerebro-duplo/
 
 ## The problem
 
@@ -100,7 +100,7 @@ Quota rules: tight week â†’ move down one level (`raciocinio` â†’ `pad
 ## Install in 1 minute
 
 ```bash
-git clone https://github.com/linnoff88-dev/cerebro-duplo.git
+git clone https://github.com/linnoff88-dev/arckhe-cerebro-duplo.git
 cd cerebro-duplo
 bash instalar.sh ~/meu-cerebro      # the folder created by astra-2cerebro
 ```

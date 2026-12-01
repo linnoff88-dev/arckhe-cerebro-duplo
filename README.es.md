@@ -8,7 +8,7 @@ Bash puro. Sin dependencias. VersiêÂ³n 1.0.0.
 
 ## ê°Å¸ââ GuêÂ­a de uso
 
-GuêÂ­a completa (landing + paso a paso): **https://linnoff88-dev.github.io/
+GuêÂ­a completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-cerebro-duplo/
 
 ## El problema
 
@@ -100,7 +100,7 @@ Reglas de cuota: semana ajustada ê¢â â baja un nivel (`raciocinio` ê
 ## InstalaciêÂ³n en 1 minuto
 
 ```bash
-git clone https://github.com/linnoff88-dev/cerebro-duplo.git
+git clone https://github.com/linnoff88-dev/arckhe-cerebro-duplo.git
 cd cerebro-duplo
 bash instalar.sh ~/meu-cerebro      # a pasta criada pelo astra-2cerebro
 ```

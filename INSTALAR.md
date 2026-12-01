@@ -9,7 +9,7 @@
 ## Caminho 1: instalador no terminal
 
 ```bash
-git clone https://github.com/linnoff88-dev/cerebro-duplo.git
+git clone https://github.com/linnoff88-dev/arckhe-cerebro-duplo.git
 cd cerebro-duplo
 bash instalar.sh ~/meu-cerebro
 ```
@@ -66,7 +66,7 @@ Perfis editados por vocêÂª em `scripts/perfis/` **sêÂ£o sobrescritos**
 Se vocêÂª êÂ© um agente (Claude Code, Codex ou outro que leia `AGENTS.md`) e o usuêÂ¡rio pediu "instala o cerebro-duplo no meu cêÂ©rebro", siga isto sem perguntar mais nada alêÂ©m do caminho do cêÂ©rebro, se ele nêÂ£o tiver dito:
 
 1. **Descubra o cêÂ©rebro.** êâ° a pasta que tem `AGENTS.md` e `CLAUDE.md` e a pasta `.claude/skills/`. Se o usuêÂ¡rio nêÂ£o disse qual êÂ©, pergunte o caminho em uma linha. Se nêÂ£o existir cêÂ©rebro nenhum, pare e indique o astra-2cerebro (`https://github.com/linnoff88-dev/astra-2cerebro`).
-2. **Obtenha o cerebro-duplo.** `git clone https://github.com/linnoff88-dev/cerebro-duplo.git` numa pasta temporêÂ¡ria ou ao lado dos projetos do usuêÂ¡rio. Se nêÂ£o houver `git`, baixe o zip do repositêÂ³rio e descompacte.
+2. **Obtenha o cerebro-duplo.** `git clone https://github.com/linnoff88-dev/arckhe-cerebro-duplo.git` numa pasta temporêÂ¡ria ou ao lado dos projetos do usuêÂ¡rio. Se nêÂ£o houver `git`, baixe o zip do repositêÂ³rio e descompacte.
 3. **Instale.** `bash instalar.sh <cerebro>`. Se nêÂ£o houver bash, faêÂ§a as cêÂ³pias do "Caminho 2" acima com as ferramentas que tiver, mantendo os dois lados (`.claude/skills` e `.agents/skills`) byte a byte iguais.
 4. **Verifique.** `bash <cerebro>/scripts/duplo.sh --dir <cerebro> verificar`. Se acusar PROBLEMA, mostre a saêÂ­da ao usuêÂ¡rio e proponha o conserto (o `sync` resolve manual e skills espelhadas; skill sêÂ³ no espelho êÂ© decisêÂ£o do usuêÂ¡rio). Rotas em AVISO nêÂ£o bloqueiam.
 5. **Ajuste os perfis.** Abra `<cerebro>/scripts/perfis/*.env` e confirme com o usuêÂ¡rio os nomes de modelo do plano dele. NêÂ£o invente nomes de modelo: use `claude --help` (aliases e nêÂ­veis de `--effort`) e o `~/.codex/config.toml` dele (chaves `model` e `model_reasoning_effort`) como fonte.

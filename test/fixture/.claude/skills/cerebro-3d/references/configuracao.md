@@ -7,7 +7,7 @@ Depois que o usuário escolher nome e categorias, crie um JSON assim:
   "name": "Cérebro da Maria",
   "port": 4640,
   "sources": [
-    {"id":"contexto","label":"Contexto","paths":["contexto","referencias"],"color":"#38BDF8","staleDays":90},
+    {"id":"contexto","label":"Contexto","paths":["contexto","referencias"],"color":"#697B93","staleDays":90},
     {"id":"wiki","label":"Wiki","paths":["wiki"],"color":"#A78BFA","staleDays":120},
     {"id":"projetos","label":"Projetos","paths":["projetos"],"color":"#34D399"},
     {"id":"entrevistas","label":"Entrevistas","paths":["entrevistas"],"color":"#FB923C","staleDays":null}
