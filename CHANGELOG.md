@@ -4,8 +4,8 @@ Formato: semver `vX.XX.YY`. Mais recente no topo.
 
 ## 1.1.0 ê¢â¬â 2026-09-23
 
-- Perfis `raciocinio` e `codigo` usam `${ARCKHê_CLAUDE_TOPO:-opus}` no lugar de `fable`. Nesta mêÂ¡quina,
-  `duplo.sh` lêÂª o modelo do arquivo central `~/.config/ARCKHê/modelos.env` (hoje `claude-opus-5-5`);
+- Perfis `raciocinio` e `codigo` usam `${ARCKHÉ_CLAUDE_TOPO:-opus}` no lugar de `fable`. Nesta mêÂ¡quina,
+  `duplo.sh` lêÂª o modelo do arquivo central `~/.config/ARCKHÉ/modelos.env` (hoje `claude-opus-5-5`);
   sem o arquivo, cai no alias `opus`.
 
 ## 1.0.0 ê¢â¬â 2026-09-07
