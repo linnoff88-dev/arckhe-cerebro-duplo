@@ -6,17 +6,17 @@ argument-hint: "<o que deve acontecer e com que frequência>"
 
 # Rotina
 
-Cadência é o quarto pilar: coisas úteis acontecendo sem o usuário pedir, **com registro**. Uma rotina só existe de verdade quando tem execuções anotadas. Configuraçêo sem execuçêo nêo vale nada na auditoria, e nem deveria.
+Cadência é o quarto pilar: coisas úteis acontecendo sem o usuário pedir, **com registro**. Uma rotina só existe de verdade quando tem execuções anotadas. Configuração sem execução não vale nada na auditoria, e nem deveria.
 
-Regra de ouro: **nêo automatize o que ainda nêo funciona manualmente.** A primeira versêo de qualquer rotina é manual, rodada pelo usuário em dia fixo, por pelo menos duas execuções. Só depois vira agendada.
+Regra de ouro: **não automatize o que ainda não funciona manualmente.** A primeira versão de qualquer rotina é manual, rodada pelo usuário em dia fixo, por pelo menos duas execuções. Só depois vira agendada.
 
 ## Passo 1: entender a rotina
 
 Leia `AGENTS.md` / `CLAUDE.md`, `rotinas/registro.md`, `contexto/prioridades.md` e `conexoes.md`. Pergunte só o que faltar:
 
-1. **O que** deve acontecer e **qual saída** ela produz (um arquivo, uma mensagem, uma atualizaçêo em algum lugar). Saída vaga ("ficar de olho") nêo é rotina.
+1. **O que** deve acontecer e **qual saída** ela produz (um arquivo, uma mensagem, uma atualização em algum lugar). Saída vaga ("ficar de olho") não é rotina.
 2. **Com que frequência** e **quando** (dia da semana, hora). Peça o horário real.
-3. **De onde vem o dado** (uma conexêo de `conexoes.md`? um arquivo? a wiki?). Se depende de uma conexêo que nêo existe, pare aqui e diga: primeiro a conexêo.
+3. **De onde vem o dado** (uma conexão de `conexoes.md`? um arquivo? a wiki?). Se depende de uma conexão que não existe, pare aqui e diga: primeiro a conexão.
 4. **Quem lê a saída** e o que faz com ela. Se ninguém lê, elimine a rotina antes de criar.
 5. **Como parar** e o que acontece se rodar duas vezes no mesmo dia (duplicidade).
 
@@ -24,7 +24,7 @@ Leia `AGENTS.md` / `CLAUDE.md`, `rotinas/registro.md`, `contexto/prioridades.md`
 
 | Mecanismo | Quando | Como |
 |---|---|---|
-| `manual` | Sempre, na primeira versêo | O usuário roda um comando ou prompt salvo em dia fixo. O kit registra a execuçêo |
+| `manual` | Sempre, na primeira versão | O usuário roda um comando ou prompt salvo em dia fixo. O kit registra a execução |
 | `agendado` | Depois de 2 execuções manuais boas | Cron, agendador do sistema, ou a rotina agendada do próprio agente (Claude Code tem `/schedule` e `/loop`; Codex tem agendamentos no app). Escolha o que o usuário já tem |
 | `evento` | Quando um arquivo chega, um webhook dispara, um hook do agente roda | Só com o gatilho comprovado |
 
@@ -35,17 +35,17 @@ Se a rotina precisa de raciocínio (resumir, classificar, redigir), o prompt vai
 ## Passo 3: registrar
 
 1. Acrescente uma linha em **Rotinas ativas** de `rotinas/registro.md`: ID curto (`R01`, `R02`...), nome, gatilho, mecanismo, saída esperada, como parar, data.
-2. Crie `rotinas/<slug>.md` com: objetivo, passo a passo, entrada, saída, comando exato para rodar à mêo, o que fazer se falhar, e como desligar.
+2. Crie `rotinas/<slug>.md` com: objetivo, passo a passo, entrada, saída, comando exato para rodar à mão, o que fazer se falhar, e como desligar.
 3. Se houver agendamento, anote onde ele está (linha do cron, nome da rotina no agente) na página da rotina.
-4. Registre a decisêo em `decisoes/registro.md` se a rotina tiver custo ou risco.
+4. Registre a decisão em `decisoes/registro.md` se a rotina tiver custo ou risco.
 
-## Passo 4: primeira execuçêo
+## Passo 4: primeira execução
 
-Rode a rotina uma vez, à mêo, agora, com o usuário. Registre em **Registro de execuções**: data e hora, ID, resultado (`ok` / `falhou` / `parcial`), saída produzida (caminho ou link), observaçêo. Se falhou, conserte antes de considerar a rotina criada.
+Rode a rotina uma vez, à mão, agora, com o usuário. Registre em **Registro de execuções**: data e hora, ID, resultado (`ok` / `falhou` / `parcial`), saída produzida (caminho ou link), observação. Se falhou, conserte antes de considerar a rotina criada.
 
-## Toda execuçêo futura
+## Toda execução futura
 
-Cada execuçêo acrescenta uma linha no registro, inclusive as que falharam. Rotina que roda e nêo registra é rotina que a auditoria nêo vê. Se for agendada, o próprio script ou prompt acrescenta a linha.
+Cada execução acrescenta uma linha no registro, inclusive as que falharam. Rotina que roda e não registra é rotina que a auditoria não vê. Se for agendada, o próprio script ou prompt acrescenta a linha.
 
 ## Fechamento
 
@@ -53,7 +53,7 @@ Uma tela: ID, nome, próximo disparo, comando manual, onde está o registro, e a
 
 ## Limites
 
-- Nêo crie agendamento no sistema sem o usuário confirmar o mecanismo e o horário.
+- Não crie agendamento no sistema sem o usuário confirmar o mecanismo e o horário.
 - Nunca guarde credenciais na página da rotina ou no registro.
-- Nêo crie rotinas para "manter o cérebro"; a auditoria e a revisêo da wiki já sêo rituais. Rotinas sêo para o trabalho do usuário.
+- Não crie rotinas para "manter o cérebro"; a auditoria e a revisão da wiki já são rituais. Rotinas são para o trabalho do usuário.
 - Uma rotina por vez. Rotina composta vira duas.
