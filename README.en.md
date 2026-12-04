@@ -2,7 +2,7 @@
 
 **ðŸ‡§ðŸ‡· [Português](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [Espaê±ol](README.es.md)**
 
-Playbook + tools for using **the same second brain** (the Markdown folder created by the [astra-2cerebro](https://github.com/linnoff88-dev/astra-2cerebro) kit) with **Claude Code** (Claude models) and **Codex CLI** (OpenAI models), choosing the right agent, model, and effort for each task, keeping manuals and skills in sync, and logging usage by session.
+Playbook + tools for using **the same second brain** (the Markdown folder created by the [astra-2cerebro](https://github.com/linnoff88-dev/arckhe-astra-2cerebro) kit) with **Claude Code** (Claude models) and **Codex CLI** (OpenAI models), choosing the right agent, model, and effort for each task, keeping manuals and skills in sync, and logging usage by session.
 
 Pure Bash. No dependencies. Version 1.0.0.
 
@@ -168,6 +168,6 @@ What the tests cover:
 
 ## Credits and license
 
-Built on the [astra-2cerebro](https://github.com/linnoff88-dev/astra-2cerebro) kit, which defines the brain structure, the 8 skills, and the `AGENTS.md` = `CLAUDE.md` / `.claude/skills` = `.agents/skills` convention. `duplo.sh sync` does what the kitâ€™s `scripts/sincronizar-skills.sh` does, plus the manual and verification.
+Built on the [astra-2cerebro](https://github.com/linnoff88-dev/arckhe-astra-2cerebro) kit, which defines the brain structure, the 8 skills, and the `AGENTS.md` = `CLAUDE.md` / `.claude/skills` = `.agents/skills` convention. `duplo.sh sync` does what the kitâ€™s `scripts/sincronizar-skills.sh` does, plus the manual and verification.
 
 MIT â€” Copyright (c) 2026 linnoff88-dev. See [LICENSE](LICENSE).

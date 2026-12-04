@@ -4,11 +4,11 @@
 <link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>CêÂ©rebro 3D</title>
+  <title>Cérebro 3D</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/" />
 <style>
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
@@ -52,9 +52,9 @@
   <div id="splash" class="splash">
     <div class="splash-inner">
       <div class="splash-eyebrow">Seu conhecimento, conectado</div>
-      <h1 class="splash-title">CêÂ©rebro 3D</h1>
-      <div class="splash-stats" id="splash-stats">Carregando o grafoê¢â¬Â¦</div>
-      <div class="splash-hint">Arraste para orbitar êÂ· Role para dar zoom êÂ· Clique em qualquer coisa êÂ· Tecle <kbd>/</kbd> para buscar</div>
+      <h1 class="splash-title">Cérebro 3D</h1>
+      <div class="splash-stats" id="splash-stats">Carregando o grafo…</div>
+      <div class="splash-hint">Arraste para orbitar · Role para dar zoom · Clique em qualquer coisa · Tecle <kbd>/</kbd> para buscar</div>
     </div>
   </div>
 
@@ -62,33 +62,33 @@
   <header class="topbar" id="topbar">
     <div class="brand">
       <span class="brand-dot"></span>
-      <span class="brand-name">CêÂ©rebro 3D</span>
+      <span class="brand-name">Cérebro 3D</span>
       <span class="brand-meta" id="brand-meta"></span>
     </div>
     <div class="search" id="search">
       <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="search-input" type="text" placeholder="Buscar notas, pessoas, projetos, skillsê¢â¬Â¦" autocomplete="off" spellcheck="false" />
+      <input id="search-input" type="text" placeholder="Buscar notas, pessoas, projetos, skills…" autocomplete="off" spellcheck="false" />
       <kbd class="search-kbd">/</kbd>
       <div class="search-results" id="search-results" hidden></div>
     </div>
     <div class="topbar-actions">
-      <button class="btn" id="btn-inventory" title="O que vive neste cêÂ©rebro">O que tem aqui</button>
-      <button class="btn icon" id="btn-rotate" title="Pausar / retomar rotaêÂ§êÂ£o" aria-pressed="true">
+      <button class="btn" id="btn-inventory" title="O que vive neste cérebro">O que tem aqui</button>
+      <button class="btn icon" id="btn-rotate" title="Pausar / retomar rotação" aria-pressed="true">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
       </button>
-      <button class="btn icon" id="btn-reset" title="Redefinir visêÂ£o">
+      <button class="btn icon" id="btn-reset" title="Redefinir visão">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>
       </button>
     </div>
   </header>
 
-  <section class="intro-copy" aria-label="VisêÂ£o geral do conhecimento">
+  <section class="intro-copy" aria-label="Visão geral do conhecimento">
     <div class="eyebrow"><i></i> Um sistema vivo de conhecimento</div>
     <h1>Cada ideia.<br><span>Conectada.</span></h1>
-    <p>Seu trabalho. Sua experiêÂªncia.<br>Um universo em expansêÂ£o.</p>
-    <div class="brain-stats"><div><strong id="total-notes">0</strong><span>notas</span></div><div><strong id="total-sources">0</strong><span>fontes</span></div><div><strong id="total-links">0</strong><span>conexêÂµes</span></div></div>
+    <p>Seu trabalho. Sua experiência.<br>Um universo em expansão.</p>
+    <div class="brain-stats"><div><strong id="total-notes">0</strong><span>notas</span></div><div><strong id="total-sources">0</strong><span>fontes</span></div><div><strong id="total-links">0</strong><span>conexões</span></div></div>
   </section>
-  <div class="scene-status"><i></i><span id="visible-status">Conhecimento local êÂ· conectado</span></div>
+  <div class="scene-status"><i></i><span id="visible-status">Conhecimento local · conectado</span></div>
 
   <!-- Legend / filters -->
   <aside class="legend" id="legend">
@@ -97,17 +97,17 @@
     <div class="legend-divider"></div>
     <label class="legend-toggle">
       <input type="checkbox" id="toggle-attention" />
-      <span>SêÂ³ o que precisa de atenêÂ§êÂ£o</span>
+      <span>Só o que precisa de atenção</span>
     </label>
     <label class="legend-toggle">
       <input type="checkbox" id="toggle-labels" />
-      <span>Mostrar todos os rêÂ³tulos</span>
+      <span>Mostrar todos os rótulos</span>
     </label>
   </aside>
 
   <!-- Detail drawer -->
   <aside class="drawer" id="drawer" hidden>
-    <button class="drawer-close" id="drawer-close" title="Fechar (Esc)">êâ</button>
+    <button class="drawer-close" id="drawer-close" title="Fechar (Esc)">×</button>
     <div class="drawer-scroll">
       <div class="drawer-source" id="d-source"></div>
       <h2 class="drawer-title" id="d-title"></h2>
@@ -116,14 +116,14 @@
       <p class="drawer-summary" id="d-summary"></p>
       <div class="drawer-actions">
         <button class="btn small" id="d-read">Ler nota</button>
-        <button class="btn small" id="d-transcript" hidden>Ler transcriêÂ§êÂ£o</button>
-        <button class="btn small ghost" id="d-focus">Focar conexêÂµes</button>
+        <button class="btn small" id="d-transcript" hidden>Ler transcrição</button>
+        <button class="btn small ghost" id="d-focus">Focar conexões</button>
         <button class="btn small ghost" id="d-reveal">Mostrar arquivo</button>
         <a class="btn small ghost" id="d-obsidian" target="_blank" rel="noopener" hidden>Abrir no Obsidian</a>
         <a class="btn small ghost" id="d-youtube" target="_blank" rel="noopener" hidden>Ver no YouTube</a>
       </div>
       <div class="drawer-section">
-        <div class="section-head"><span>ConexêÂµes</span><span class="count" id="d-conn-count"></span></div>
+        <div class="section-head"><span>Conexões</span><span class="count" id="d-conn-count"></span></div>
         <div id="d-connections"></div>
       </div>
       <div class="drawer-section" id="d-broken-wrap" hidden>
@@ -139,21 +139,21 @@
 
   <!-- Inventory drawer -->
   <aside class="inventory" id="inventory" hidden>
-    <button class="drawer-close" id="inventory-close" title="Fechar (Esc)">êâ</button>
+    <button class="drawer-close" id="inventory-close" title="Fechar (Esc)">×</button>
     <div class="drawer-scroll">
-      <div class="inventory-eyebrow">InventêÂ¡rio de conhecimento</div>
-      <h2 class="inventory-title">O que vive neste cêÂ©rebro</h2>
+      <div class="inventory-eyebrow">Inventário de conhecimento</div>
+      <h2 class="inventory-title">O que vive neste cérebro</h2>
       <p class="inventory-lede" id="inv-lede"></p>
       <pre id="inv-notices" class="muted small-text" style="white-space:pre-wrap" hidden></pre><div id="inv-sources"></div>
       <div class="inventory-block" id="inv-meetings"></div>
       <div class="inventory-block" id="inv-youtube"></div>
       <div class="inventory-block">
-        <div class="section-head"><span>Precisa de atenêÂ§êÂ£o</span><span class="count" id="inv-attention-count"></span></div>
-        <p class="muted small-text">PêÂ¡ginas desatualizadas passaram do limite de idade da categoria. êârfêÂ£s nêÂ£o têÂªm conexêÂµes. Links quebrados nêÂ£o têÂªm destino inequêÂ­voco nas fontes selecionadas. EsboêÂ§os têÂªm menos de 60 palavras.</p>
+        <div class="section-head"><span>Precisa de atenção</span><span class="count" id="inv-attention-count"></span></div>
+        <p class="muted small-text">Páginas desatualizadas passaram do limite de idade da categoria. Órfãs não têm conexões. Links quebrados não têm destino inequívoco nas fontes selecionadas. Esboços têm menos de 60 palavras.</p>
         <div id="inv-health"></div>
       </div>
       <div class="inventory-block">
-        <div class="section-head"><span>PêÂ¡ginas de navegaêÂ§êÂ£o (nêÂ£o desenhadas)</span><span class="count" id="inv-nav-count"></span></div>
+        <div class="section-head"><span>Páginas de navegação (não desenhadas)</span><span class="count" id="inv-nav-count"></span></div>
         <div id="inv-nav"></div>
       </div>
       <div class="inventory-foot" id="inv-foot"></div>
@@ -165,21 +165,21 @@
 
   <div class="demo-caption" id="demo-caption" hidden>
     <div id="demo-source" class="eyebrow"></div>
-    <div class="growth-counter"><strong id="growth-count">1</strong><span>notas no cêÂ©rebro</span></div>
+    <div class="growth-counter"><strong id="growth-count">1</strong><span>notas no cérebro</span></div>
     <div id="demo-title"></div>
     <div id="demo-detail"></div>
-    <div id="demo-progress" role="progressbar" aria-label="Crescimento do cêÂ©rebro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <div id="demo-progress" role="progressbar" aria-label="Crescimento do cérebro" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
   </div>
   <footer class="demo-controls">
-    <span class="orbit-hint">Arraste para orbitar <b>êÂ·</b> Role para explorar</span>
+    <span class="orbit-hint">Arraste para orbitar <b>·</b> Role para explorar</span>
     <div class="control-buttons">
       <button class="btn mobile-sources" id="btn-sources" aria-expanded="false" aria-controls="legend">Fontes</button>
-      <button class="btn demo-primary" id="btn-demo" aria-pressed="false" title="Veja o cêÂ©rebro crescer a partir de uma ideia (D)">Ver crescimento</button>
+      <button class="btn demo-primary" id="btn-demo" aria-pressed="false" title="Veja o cérebro crescer a partir de uma ideia (D)">Ver crescimento</button>
       <button class="btn" id="btn-cARCKHÉ" aria-pressed="false" title="Alternar modo cARCKHÉ (C)">CARCKHÉ</button>
     </div>
-    <span class="mode-label">Cêâ°REBRO 3D <b>/</b> 3D</span>
+    <span class="mode-label">CÉREBRO 3D <b>/</b> 3D</span>
   </footer>
 
-  <script type="module" src="/dist/app.js"></script>
+  <script type="module" src="/"></script>
 </body>
 </html>
