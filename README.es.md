@@ -8,7 +8,7 @@ Bash puro. Sin dependencias. Versión 1.0.0.
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/cerebro-duplo/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-cerebro-duplo/guia/es/**
 
 ## El problema
 
