@@ -13,7 +13,7 @@ Para uma execução real da skill, guarde um pequeno relatório de verificação
 - [ ] No meio, há ramificação e contagem subindo; nenhum rótulo velho fica preso no centro.
 - [ ] Arrastar, dar zoom e clicar em fundo ou nó preservam o crescimento ativo.
 - [ ] A conclusão chega à contagem real de nós visíveis; as posições finais batem com o globo; repetir reinicia limpo.
-- [ ] CARCKH�, pausa e retomada, movimento reduzido e layout estreito funcionam.
+- [ ] CINEMA, pausa e retomada, movimento reduzido e layout estreito funcionam.
 - [ ] Erros de console verificados; o servidor é só loopback; caminhos arbitrários do sistema de arquivos não são expostos.
 - [ ] O pacote público contém só arquivos de runtime e template e dados fictícios, nada pessoal.
 

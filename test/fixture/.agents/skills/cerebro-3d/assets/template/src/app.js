@@ -50,7 +50,7 @@ let autoRotate = !motionPreference.matches;
 let demo = false, demoNode = null, demoStep = -1, elapsed = 0;
 let growth = null, growthTime = 0, growthVisible = -1, growthLastPaint = -1;
 let growthCameraManual = false;
-let cARCKHêtic = false;
+let cinematic = false;
 const ambientLinks = new Set(), quietLinks = new Set(), particleLinks = new Set();
 let idleTimer = null;
 let searchIndex = [];
@@ -932,12 +932,12 @@ function setMotion(value) {
   graph.linkDirectionalParticles(particlesFor);
   document.body.classList.toggle('motion-paused', !value);
 }
-function toggleCARCKHê() {
-  cARCKHêtic = !cARCKHêtic;
-  document.body.classList.toggle('cARCKHêtic', cARCKHêtic);
-  $('btn-cARCKHê').textContent = cARCKHêtic ? 'Sair do cARCKHê' : 'CARCKHê';
-  $('btn-cARCKHê').setAttribute('aria-pressed', String(cARCKHêtic));
-  if (cARCKHêtic) { if (selected) clearSelection(); $('inventory').hidden = true; }
+function toggleCINEMA() {
+  cinematic = !cinematic;
+  document.body.classList.toggle('cinematic', cinematic);
+  $('btn-cinema').textContent = cinematic ? 'Sair do cinema' : 'CINEMA';
+  $('btn-cinema').setAttribute('aria-pressed', String(cinematic));
+  if (cinematic) { if (selected) clearSelection(); $('inventory').hidden = true; }
 }
 
 function wireUi() {
@@ -966,13 +966,13 @@ function wireUi() {
     const typing = /INPUT|TEXTAREA/.test(document.activeElement?.tagName || '');
     if (e.key === '/' && !typing) { e.preventDefault(); input.focus(); input.select(); }
     else if (e.key === 'Escape' && !typing) {
-      if (cARCKHêtic) toggleCARCKHê();
+      if (cinematic) toggleCINEMA();
       else if (demo) stopDemo();
       else if (!$('inventory').hidden) $('inventory').hidden = true;
       else if (selected) clearSelection();
     }
     else if (!typing && e.key.toLowerCase() === 'd') toggleDemo();
-    else if (!typing && e.key.toLowerCase() === 'c') toggleCARCKHê();
+    else if (!typing && e.key.toLowerCase() === 'c') toggleCINEMA();
     else if (!typing && e.code === 'Space' && document.activeElement === document.body) { e.preventDefault(); setMotion(!autoRotate); }
   });
 
@@ -986,7 +986,7 @@ function wireUi() {
   });
   $('btn-reset').addEventListener('click', resetView);
   $('btn-demo').addEventListener('click', toggleDemo);
-  $('btn-cARCKHê').addEventListener('click', toggleCARCKHê);
+  $('btn-cinema').addEventListener('click', toggleCINEMA);
   $('btn-sources').addEventListener('click', () => {
     const open = document.body.classList.toggle('sources-open');
     $('btn-sources').setAttribute('aria-expanded', String(open));

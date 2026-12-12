@@ -9,7 +9,7 @@ Nome, categorias, cores, caminhos das fontes e porta vêm de `brain.config.json`
 - Arraste para orbitar, role para dar zoom, clique em um nó para ler. `/` foca a busca.
 - Os botões de fonte alternam categorias. Shift + clique deixa uma sozinha; clicar na última ativa restaura todas.
 - Ver crescimento (`D`) faz o grafo crescer pelas conexões reais em cerca de 29 segundos. Orbitar e dar zoom continuam funcionando. O orbe central aparece de imediato. Repetir recomeça depois do fim.
-- CARCKH� (`C`) esconde a interface ao redor. Esc sai.
+- CINEMA (`C`) esconde a interface ao redor. Esc sai.
 - Pausar movimento congela a rotação e os acentos animados. A preferência de "reduzir movimento" é respeitada.
 - Só as vizinhanças selecionadas ganham caminhos brilhantes; os links da visão geral são amostrados para continuar legíveis. O inventário mantém as contagens completas.
 
@@ -17,6 +17,6 @@ A reprodução mostra conectividade, não datas de criação. Relações desconh
 
 Arquivos Markdown e de texto são suportados diretamente: notas de reunião locais, páginas de wiki, notas de projeto, skills e memória do Claude. O adaptador do Codex lê resumos curados de memória, grupos de tópicos, recapitulações e notas de fluxo. Exclui logs brutos de sessão e exportações duplicadas. Sistemas remotos, PDFs, bancos de dados e JSON bruto de reunião precisam de exportação local explícita ou de um adaptador adicional; este app não afirma ingeri-los automaticamente.
 
-O servidor escuta em `127.0.0.1`. Expõe só IDs de nota indexados e ativos estáticos aprovados, rejeita requisições de API de outra origem e sanitiza o Markdown renderizado. Pointer lock e captura de cursor estão desabilitados. Os arquivos-fonte nunca são modificados. A configuração local e o grafo gerado são ignorados pelo git. O cARCKH� esconde os controles, não informação privada; revise as notas visíveis antes de gravar ou compartilhar a tela.
+O servidor escuta em `127.0.0.1`. Expõe só IDs de nota indexados e ativos estáticos aprovados, rejeita requisições de API de outra origem e sanitiza o Markdown renderizado. Pointer lock e captura de cursor estão desabilitados. Os arquivos-fonte nunca são modificados. A configuração local e o grafo gerado são ignorados pelo git. O cinema esconde os controles, não informação privada; revise as notas visíveis antes de gravar ou compartilhar a tela.
 
 Licenças das dependências de terceiros em `THIRD-PARTY-NOTICES.txt`.

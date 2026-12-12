@@ -2,7 +2,7 @@
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-Playbook + herramientas para usar **el mismo segundo cerebro** (la carpeta de Markdown creada por el kit [astra-2cerebro](https://github.com/inematds/astra-2cerebro)) con **Claude Code** (modelos Claude) y con **Codex CLI** (modelos de OpenAI), eligiendo el agente, el modelo y el nivel de esfuerzo adecuados para cada tarea, manteniendo los manuales y las skills sincronizados, y registrando el uso por sesión.
+Playbook + herramientas para usar **el mismo segundo cerebro** (la carpeta de Markdown creada por el kit [astra-2cerebro](https://github.com/linnoff88-dev/arckhe-astra-2cerebro)) con **Claude Code** (modelos Claude) y con **Codex CLI** (modelos de OpenAI), eligiendo el agente, el modelo y el nivel de esfuerzo adecuados para cada tarea, manteniendo los manuales y las skills sincronizados, y registrando el uso por sesión.
 
 Bash puro. Sin dependencias. Versión 1.0.0.
 
@@ -100,7 +100,7 @@ Reglas de cuota: semana ajustada → baja un nivel (`raciocinio` → `padrao` �
 ## Instalación en 1 minuto
 
 ```bash
-git clone https://github.com/inematds/cerebro-duplo.git
+git clone https://github.com/linnoff88-dev/arckhe-cerebro-duplo.git
 cd cerebro-duplo
 bash instalar.sh ~/meu-cerebro      # a pasta criada pelo astra-2cerebro
 ```
@@ -168,6 +168,6 @@ Qué cubren las pruebas:
 
 ## Créditos y licencia
 
-Construido sobre el kit [astra-2cerebro](https://github.com/inematds/astra-2cerebro), que define la estructura del cerebro, las 8 skills y la convención `AGENTS.md` = `CLAUDE.md` / `.claude/skills` = `.agents/skills`. `duplo.sh sync` hace lo mismo que `scripts/sincronizar-skills.sh` del kit, además del manual y la verificación.
+Construido sobre el kit [astra-2cerebro](https://github.com/linnoff88-dev/arckhe-astra-2cerebro), que define la estructura del cerebro, las 8 skills y la convención `AGENTS.md` = `CLAUDE.md` / `.claude/skills` = `.agents/skills`. `duplo.sh sync` hace lo mismo que `scripts/sincronizar-skills.sh` del kit, además del manual y la verificación.
 
 MIT — Copyright (c) 2026 linnoff88-dev. Consulta [LICENSE](LICENSE).

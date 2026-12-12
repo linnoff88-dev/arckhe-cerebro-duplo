@@ -1,13 +1,13 @@
 ---
 name: cerebro-3d
-description: Gera um globo 3D interativo e local com o conhecimento salvo no segundo cérebro (contexto, wiki, projetos, reuniões, memória do agente), com busca, leitura de notas, sinalização de páginas velhas ou órfês, modo cARCKH� e animação de crescimento. Use quando o usuário disser "cérebro 3D", "cerebro 3d", "3d brain", "visualizar meu cérebro", "ver o grafo do conhecimento", ou rodar /cerebro-3d.
+description: Gera um globo 3D interativo e local com o conhecimento salvo no segundo cérebro (contexto, wiki, projetos, reuniões, memória do agente), com busca, leitura de notas, sinalização de páginas velhas ou órfês, modo cinema e animação de crescimento. Use quando o usuário disser "cérebro 3D", "cerebro 3d", "3d brain", "visualizar meu cérebro", "ver o grafo do conhecimento", ou rodar /cerebro-3d.
 disable-model-invocation: true
 argument-hint: "[nome do cérebro] [categorias ou pasta do app existente]"
 ---
 
 # Cérebro 3D
 
-Transforme os arquivos reais do cérebro do usuário em um globo 3D local e personalizado. Use o aplicativo pronto que acompanha esta skill; não reinvente a aparência. Preserve a composição esférica, as categorias coloridas, o orbe central, as partículas discretas, o modo cARCKH� e a animação de crescimento.
+Transforme os arquivos reais do cérebro do usuário em um globo 3D local e personalizado. Use o aplicativo pronto que acompanha esta skill; não reinvente a aparência. Preserve a composição esférica, as categorias coloridas, o orbe central, as partículas discretas, o modo cinema e a animação de crescimento.
 
 Comando: `/cerebro-3d` no Claude Code, `$cerebro-3d` no Codex. A frase "cérebro 3D" em linguagem natural significa a mesma coisa. Entrada: `$ARGUMENTS` e a conversa. Tudo roda no assistente atual, sem subagentes, serviços externos, chaves de API ou publicação.
 
@@ -68,7 +68,7 @@ O renderizador fornecido é o contrato visual. Mantenha:
 - Busca, solo e alternância de fontes, inventário, sinalizações de saúde, leitura de nota, e revelação do arquivo local.
 - **Ver crescimento:** uma ideia central, a primeira conexão real, ramos brotando dos nós-pai, crescimento acelerando, e o cérebro completo em cerca de 29 segundos. Notas desconectadas entram sem arestas inventadas. �? uma reprodução de conectividade, não uma cronologia.
 - Orbe central visível desde o primeiro quadro. Arrastar, dar zoom ou clicar não interrompe o crescimento. A câmera do usuário assume o lugar do recuo automático. Repetir reinicia limpo.
-- **CARCKH�:** apresentação limpa com o contador ao lado da cena. Pausa de movimento, respeito a "reduzir movimento", controles responsivos, sem rótulos velhos depois da reprodução.
+- **CINEMA:** apresentação limpa com o contador ao lado da cena. Pausa de movimento, respeito a "reduzir movimento", controles responsivos, sem rótulos velhos depois da reprodução.
 
 Toda interface que carrega nome vem do `brain.config.json`. Não regenere visuais com modelo de imagem nem troque a cena por um grafo de força genérico. Se precisar mudar código: `npm ci`, edite `src/`, rode `npm run build:js`. Mantenha os avisos de licença junto do bundle.
 
@@ -81,10 +81,10 @@ Siga a [lista de aceite](references/aceite.md). Confira o app gerado, não só o
 1. A API do grafo tem o nome e as categorias pedidas, IDs únicos, arestas válidas e contagens iguais à varredura.
 2. Leia pelo menos uma nota real de cada categoria não vazia, inclusive seções exatas da memória do Codex. Os originais permanecem intactos.
 3. Confirme o nome na página e teste busca, solo de fonte, restauração e inventário.
-4. Assista ao início, meio e fim do crescimento. Arraste e dê zoom com o contador subindo. Confira orbe inicial, rótulos limpos, contagem final completa e reinício.  Teste cARCKH� e pausa.
+4. Assista ao início, meio e fim do crescimento. Arraste e dê zoom com o contador subindo. Confira orbe inicial, rótulos limpos, contagem final completa e reinício.  Teste cinema e pausa.
 5. Inspecione área de trabalho e viewport estreito. Não manipule o mouse físico do usuário; o app desabilita pointer lock. Automação de navegador deve ser virtual.
 6. Confira erros no console. Se a verificação em navegador não for possível, diga exatamente quais checagens ficaram sem verificar em vez de afirmar aprovação visual.
 
 Adicione uma rota curta para o README do app no índice de projetos ou no manual, seguindo as convenções do cérebro. Mantenha `AGENTS.md` e `CLAUDE.md` iguais. Não guarde configuração privada, dados do grafo ou conteúdo de notas em repositório público. Não publique nem faça push sem autorização.
 
-Termine com: nome do cérebro, link local, pasta do app, contagens reais de notas e categorias, e as instruções mais curtas úteis: **Ver crescimento**, **CARCKH�**, arraste para orbitar, role para dar zoom. Mencione lacunas de fonte, se houver.
+Termine com: nome do cérebro, link local, pasta do app, contagens reais de notas e categorias, e as instruções mais curtas úteis: **Ver crescimento**, **CINEMA**, arraste para orbitar, role para dar zoom. Mencione lacunas de fonte, se houver.
